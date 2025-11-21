@@ -1,0 +1,410 @@
+[gd_scene load_steps=58 format=3 uid="uid://ud4up2q2g6x7"]
+
+[ext_resource type="Script" path="res://Enemies/ArmoredEnemy/ArmoredEnemy.cs" id="1_ch22q"]
+[ext_resource type="Script" path="res://Stats.cs" id="2_ybb3w"]
+[ext_resource type="Script" path="res://Weapon.cs" id="3_gj6q5"]
+[ext_resource type="Texture2D" uid="uid://bxfpb53pyssxb" path="res://Art/Standard Pixel Bullet.png" id="3_ls2le"]
+[ext_resource type="PackedScene" uid="uid://dk25vt65ffh72" path="res://Player/bullet.tscn" id="4_5bn4m"]
+[ext_resource type="Texture2D" uid="uid://dnjeprin7rkch" path="res://Enemies/ArmoredEnemy/Armored Enemy Animations Rotated.png" id="6_bbvgh"]
+[ext_resource type="PackedScene" uid="uid://dtgcrin3qv0xr" path="res://Sounds/Audio Scene/polyphonic_audio_player.tscn" id="6_i7hfn"]
+[ext_resource type="Texture2D" uid="uid://bkqsnu8vqp6p0" path="res://Art/Blood Pixel.png" id="7_4uvwl"]
+[ext_resource type="Script" path="res://Sounds/Audio Scene/AudioLibrary.cs" id="7_nr7fs"]
+[ext_resource type="Script" path="res://Sounds/Audio Scene/SoundEffect.cs" id="8_h2i6q"]
+[ext_resource type="Texture2D" uid="uid://dxaypuw1ypsxi" path="res://Art/Player Crosshair.png" id="8_pnshb"]
+[ext_resource type="AudioStream" uid="uid://ckaky4axf8gml" path="res://Sounds/Sound Effects/Snake's Authentic Gun Sounds/Isolated/7.62x39/WAV/762x39 Single Isolated WAV.wav" id="9_ima56"]
+[ext_resource type="AudioStream" uid="uid://oc2buhb0u2qm" path="res://Sounds/Walking/Enemy Steps.ogg" id="10_cqx2h"]
+
+[sub_resource type="Resource" id="Resource_ac2sl"]
+resource_local_to_scene = true
+script = ExtResource("2_ybb3w")
+invincible = false
+Health = 250
+Armor = 300
+
+[sub_resource type="Resource" id="Resource_n6k5n"]
+resource_local_to_scene = true
+script = ExtResource("3_gj6q5")
+Gun = "machine_gun"
+AmmoClip = 100
+AmmoAmount = 0
+HasGun = true
+InfiniteAmmo = true
+AmmoTexture = ExtResource("3_ls2le")
+MaxClip = 100
+MaxAmount = 0
+BulletSpeed = 250
+FireRate = 0.1
+
+[sub_resource type="Resource" id="Resource_iuaxo"]
+script = ExtResource("8_h2i6q")
+tag = "gun_shoot"
+stream = ExtResource("9_ima56")
+
+[sub_resource type="Resource" id="Resource_e87a0"]
+script = ExtResource("8_h2i6q")
+tag = "enemy_walk"
+stream = ExtResource("10_cqx2h")
+
+[sub_resource type="Resource" id="Resource_8bs2r"]
+script = ExtResource("7_nr7fs")
+soundEffects = Array[Object]([SubResource("Resource_iuaxo"), SubResource("Resource_e87a0")])
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6gy81"]
+atlas = ExtResource("6_bbvgh")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u3e5g"]
+atlas = ExtResource("6_bbvgh")
+region = Rect2(96, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ryyu"]
+atlas = ExtResource("6_bbvgh")
+region = Rect2(128, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_answ3"]
+atlas = ExtResource("6_bbvgh")
+region = Rect2(160, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dxbru"]
+atlas = ExtResource("6_bbvgh")
+region = Rect2(0, 160, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6cbip"]
+atlas = ExtResource("6_bbvgh")
+region = Rect2(32, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gbu2j"]
+atlas = ExtResource("6_bbvgh")
+region = Rect2(64, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pmmu8"]
+atlas = ExtResource("6_bbvgh")
+region = Rect2(96, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wub25"]
+atlas = ExtResource("6_bbvgh")
+region = Rect2(128, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ucsxr"]
+atlas = ExtResource("6_bbvgh")
+region = Rect2(160, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fsgy5"]
+atlas = ExtResource("6_bbvgh")
+region = Rect2(0, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_14me8"]
+atlas = ExtResource("6_bbvgh")
+region = Rect2(32, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0xmpl"]
+atlas = ExtResource("6_bbvgh")
+region = Rect2(64, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y7e7s"]
+atlas = ExtResource("6_bbvgh")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wnqm3"]
+atlas = ExtResource("6_bbvgh")
+region = Rect2(128, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cmgrp"]
+atlas = ExtResource("6_bbvgh")
+region = Rect2(160, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aol4g"]
+atlas = ExtResource("6_bbvgh")
+region = Rect2(0, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1uo8a"]
+atlas = ExtResource("6_bbvgh")
+region = Rect2(32, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qd5yc"]
+atlas = ExtResource("6_bbvgh")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vwf2y"]
+atlas = ExtResource("6_bbvgh")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o60cm"]
+atlas = ExtResource("6_bbvgh")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hc8yr"]
+atlas = ExtResource("6_bbvgh")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tu2au"]
+atlas = ExtResource("6_bbvgh")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cdhcw"]
+atlas = ExtResource("6_bbvgh")
+region = Rect2(96, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2u3iw"]
+atlas = ExtResource("6_bbvgh")
+region = Rect2(128, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5qc27"]
+atlas = ExtResource("6_bbvgh")
+region = Rect2(160, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_y21xe"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6gy81")
+}],
+"loop": false,
+"name": &"no_armor_idle",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u3e5g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6ryyu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_answ3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dxbru")
+}],
+"loop": false,
+"name": &"no_armor_shoot",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6cbip")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gbu2j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pmmu8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wub25")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ucsxr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fsgy5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_14me8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0xmpl")
+}],
+"loop": true,
+"name": &"no_armor_walk",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y7e7s")
+}],
+"loop": false,
+"name": &"with_armor_idle",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wnqm3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cmgrp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aol4g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1uo8a")
+}],
+"loop": false,
+"name": &"with_armor_shoot",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qd5yc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vwf2y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o60cm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hc8yr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tu2au")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cdhcw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2u3iw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5qc27")
+}],
+"loop": true,
+"name": &"with_armor_walk",
+"speed": 8.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j4ras"]
+atlas = ExtResource("7_4uvwl")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wp64n"]
+atlas = ExtResource("7_4uvwl")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3q0i7"]
+atlas = ExtResource("7_4uvwl")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ye58r"]
+atlas = ExtResource("7_4uvwl")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p7heq"]
+atlas = ExtResource("7_4uvwl")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_umhjp"]
+atlas = ExtResource("7_4uvwl")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6v00e"]
+atlas = ExtResource("7_4uvwl")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nh8lq"]
+atlas = ExtResource("7_4uvwl")
+region = Rect2(32, 64, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_grsum"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j4ras")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wp64n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3q0i7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ye58r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p7heq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_umhjp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6v00e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nh8lq")
+}],
+"loop": false,
+"name": &"blood_splatter",
+"speed": 24.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_d5jv5"]
+radius = 7.0
+height = 28.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_i1x5u"]
+radius = 104.005
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_kfacl"]
+radius = 7.0
+height = 28.0
+
+[node name="ArmoredEnemy" type="CharacterBody2D" groups=["ArmoredEnemy"]]
+motion_mode = 1
+wall_min_slide_angle = 0.0
+script = ExtResource("1_ch22q")
+EnemyStats = SubResource("Resource_ac2sl")
+Gun = SubResource("Resource_n6k5n")
+CurrentBullet = ExtResource("4_5bn4m")
+metadata/_edit_group_ = true
+
+[node name="PolyphonicAudioPlayer" parent="." instance=ExtResource("6_i7hfn")]
+volume_db = -10.0
+audioLibrary = SubResource("Resource_8bs2r")
+
+[node name="AEAnimations" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_y21xe")
+animation = &"no_armor_shoot"
+
+[node name="VFXAnimations" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_grsum")
+animation = &"blood_splatter"
+frame = 7
+
+[node name="HitBox" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 2
+
+[node name="HBShape" type="CollisionShape2D" parent="HitBox"]
+shape = SubResource("CapsuleShape2D_d5jv5")
+
+[node name="PlayerDetectionArea" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 4
+
+[node name="PDAShape" type="CollisionShape2D" parent="PlayerDetectionArea"]
+shape = SubResource("CircleShape2D_i1x5u")
+
+[node name="EnemyCollision" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_kfacl")
+
+[node name="ShootFromPoint" type="Marker2D" parent="."]
+position = Vector2(20, 0)
+
+[node name="CrosshairSprite" type="Sprite2D" parent="ShootFromPoint"]
+texture = ExtResource("8_pnshb")
+
+[node name="ReloadTimer" type="Timer" parent="."]
+wait_time = 5.0
+one_shot = true
+
+[node name="StunTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="PathTimer" type="Timer" parent="."]
+wait_time = 0.2
+autostart = true
+
+[node name="WalkTimer" type="Timer" parent="."]
+wait_time = 0.6
+autostart = true
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
+avoidance_enabled = true
+
+[connection signal="area_entered" from="HitBox" to="." method="OnExplosionHit"]
+[connection signal="body_entered" from="PlayerDetectionArea" to="." method="OnPlayerDetectionAreaEntered"]
+[connection signal="timeout" from="ReloadTimer" to="." method="OnReloadTimerTimeout"]
+[connection signal="timeout" from="StunTimer" to="." method="OnStunTimerTimeout"]
+[connection signal="timeout" from="PathTimer" to="." method="OnPathTimerTimeout"]
+[connection signal="timeout" from="WalkTimer" to="." method="OnWalkTimerTimeout"]

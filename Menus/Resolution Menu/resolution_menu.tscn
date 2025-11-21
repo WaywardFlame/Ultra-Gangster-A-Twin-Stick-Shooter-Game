@@ -1,0 +1,66 @@
+[gd_scene load_steps=2 format=3 uid="uid://cngo2b43nl250"]
+
+[ext_resource type="Script" path="res://Menus/Resolution Menu/ResolutionMenu.cs" id="1_n8hk6"]
+
+[node name="ResolutionMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 520.0
+offset_top = 140.0
+offset_right = -628.0
+offset_bottom = -372.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2, 2)
+script = ExtResource("1_n8hk6")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="4K Resolution" type="Button" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+focus_neighbor_bottom = NodePath("../2K Resolution")
+text = "3840 x 2160 (4K)"
+
+[node name="2K Resolution" type="Button" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+focus_neighbor_top = NodePath("../4K Resolution")
+focus_neighbor_bottom = NodePath("../1080p Resolution")
+text = "2560 x 1440 (2K)"
+
+[node name="1080p Resolution" type="Button" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+focus_neighbor_top = NodePath("../2K Resolution")
+focus_neighbor_bottom = NodePath("../720p Resolution")
+text = "1920 x 1080"
+
+[node name="720p Resolution" type="Button" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+focus_neighbor_top = NodePath("../1080p Resolution")
+focus_neighbor_bottom = NodePath("../480p Resolution")
+text = "1280 x 720"
+
+[node name="480p Resolution" type="Button" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+focus_neighbor_top = NodePath("../720p Resolution")
+focus_neighbor_bottom = NodePath("../Back")
+text = "640 x 480"
+
+[node name="Back" type="Button" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+focus_neighbor_top = NodePath("../480p Resolution")
+text = "Back"
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/4K Resolution" to="." method="On4KResolutionPressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/2K Resolution" to="." method="On2KResolutionPressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/1080p Resolution" to="." method="On1080pResolutionPressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/720p Resolution" to="." method="On720pResolutionPressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/480p Resolution" to="." method="On480pResolutionPressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Back" to="." method="OnBackPressed"]

@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3 uid="uid://betb42sjljlfb"]
+
+[ext_resource type="Script" path="res://User Interface/ArmorUI.cs" id="1_plwo3"]
+[ext_resource type="Texture2D" uid="uid://ctwxmxfkwggnp" path="res://Art/UserInterfaceBox Pixel.png" id="1_rslaw"]
+
+[node name="ArmorPanel" type="Panel"]
+offset_right = 100.0
+offset_bottom = 100.0
+script = ExtResource("1_plwo3")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(50, 50.5)
+scale = Vector2(3.063, 3.063)
+texture = ExtResource("1_rslaw")
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 0
+offset_right = 100.0
+offset_bottom = 100.0
+
+[node name="Label" type="Label" parent="CenterContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 1, 1)
+theme_override_font_sizes/font_size = 50

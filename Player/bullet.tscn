@@ -1,0 +1,138 @@
+[gd_scene load_steps=19 format=3 uid="uid://dk25vt65ffh72"]
+
+[ext_resource type="Script" path="res://Player/Bullet.cs" id="1_n3osy"]
+[ext_resource type="Texture2D" uid="uid://bxfpb53pyssxb" path="res://Art/Standard Pixel Bullet.png" id="1_pdp8v"]
+[ext_resource type="Texture2D" uid="uid://c5dgupmtgftxl" path="res://Art/Launched Grenade Explosion Pixel.png" id="3_wq3b8"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5shw7"]
+radius = 3.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tec5q"]
+atlas = ExtResource("3_wq3b8")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r1y3t"]
+atlas = ExtResource("3_wq3b8")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c51f4"]
+atlas = ExtResource("3_wq3b8")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kobp0"]
+atlas = ExtResource("3_wq3b8")
+region = Rect2(0, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g1e3g"]
+atlas = ExtResource("3_wq3b8")
+region = Rect2(48, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gjx5y"]
+atlas = ExtResource("3_wq3b8")
+region = Rect2(96, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3p5ff"]
+atlas = ExtResource("3_wq3b8")
+region = Rect2(0, 96, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pi5uw"]
+atlas = ExtResource("3_wq3b8")
+region = Rect2(48, 96, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q13os"]
+atlas = ExtResource("3_wq3b8")
+region = Rect2(96, 96, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u13bq"]
+atlas = ExtResource("3_wq3b8")
+region = Rect2(0, 144, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tpy0q"]
+atlas = ExtResource("3_wq3b8")
+region = Rect2(48, 144, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nxadj"]
+atlas = ExtResource("3_wq3b8")
+region = Rect2(96, 144, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tno01"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tec5q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r1y3t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c51f4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kobp0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g1e3g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gjx5y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3p5ff")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pi5uw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q13os")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u13bq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tpy0q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nxadj")
+}],
+"loop": false,
+"name": &"lg_explosion",
+"speed": 12.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jyjpg"]
+radius = 26.0192
+
+[node name="Bullet" type="Area2D"]
+script = ExtResource("1_n3osy")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_pdp8v")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_5shw7")
+
+[node name="BulletPath" type="RayCast2D" parent="."]
+exclude_parent = false
+target_position = Vector2(30, 0)
+hit_from_inside = true
+
+[node name="FadeAwayTimer" type="Timer" parent="."]
+wait_time = 10.0
+one_shot = true
+
+[node name="LGExplosionArea" type="Area2D" parent="."]
+
+[node name="LGAnimation" type="AnimatedSprite2D" parent="LGExplosionArea"]
+sprite_frames = SubResource("SpriteFrames_tno01")
+animation = &"lg_explosion"
+
+[node name="LGCollision" type="CollisionShape2D" parent="LGExplosionArea"]
+shape = SubResource("CircleShape2D_jyjpg")
+
+[node name="ExplosionTimer" type="Timer" parent="LGExplosionArea"]
+one_shot = true
+
+[connection signal="body_entered" from="." to="." method="OnBodyEntered"]
+[connection signal="timeout" from="FadeAwayTimer" to="." method="OnFadeAwayTimerTimeout"]
+[connection signal="timeout" from="LGExplosionArea/ExplosionTimer" to="." method="OnLGExplosionTimeout"]

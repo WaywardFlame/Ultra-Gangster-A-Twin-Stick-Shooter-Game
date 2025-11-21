@@ -1,0 +1,45 @@
+[gd_scene load_steps=2 format=3 uid="uid://c6e50x2j3c3o"]
+
+[ext_resource type="Script" path="res://Menus/Options Menu/OptionsMenu.cs" id="1_a3f7t"]
+
+[node name="Options Menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 500.0
+offset_top = 258.0
+offset_right = -626.0
+offset_bottom = -360.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2, 2)
+script = ExtResource("1_a3f7t")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="ChangeResolution" type="Button" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+focus_neighbor_bottom = NodePath("../View Controls")
+text = "Change Resolution"
+
+[node name="View Controls" type="Button" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+focus_neighbor_top = NodePath("../ChangeResolution")
+focus_neighbor_bottom = NodePath("../Back")
+text = "View Controls"
+
+[node name="Back" type="Button" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+focus_neighbor_top = NodePath("../View Controls")
+text = "Back"
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/ChangeResolution" to="." method="OnChangeResolutionPressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/View Controls" to="." method="OnViewControlsPressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Back" to="." method="OnBackPressed"]

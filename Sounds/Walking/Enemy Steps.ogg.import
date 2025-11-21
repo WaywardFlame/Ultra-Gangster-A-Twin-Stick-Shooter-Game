@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://oc2buhb0u2qm"
+path="res://.godot/imported/Enemy Steps.ogg-6f695d89d031b3907a20d793e97841fa.oggvorbisstr"
+
+[deps]
+
+source_file="res://Sounds/Walking/Enemy Steps.ogg"
+dest_files=["res://.godot/imported/Enemy Steps.ogg-6f695d89d031b3907a20d793e97841fa.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://bgwncm7bo46cy"]
+
+[ext_resource type="Script" path="res://Levels/ElevatorArea.cs" id="1_t38ih"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_top1a"]
+radius = 58.0086
+
+[node name="ElevatorArea" type="Area2D"]
+script = ExtResource("1_t38ih")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_top1a")
+
+[connection signal="body_entered" from="." to="." method="OnBodyEntered"]

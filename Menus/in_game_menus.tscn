@@ -1,0 +1,32 @@
+[gd_scene load_steps=7 format=3 uid="uid://balbjiihatr4m"]
+
+[ext_resource type="Script" path="res://Menus/InGameMenus.cs" id="1_h320p"]
+[ext_resource type="PackedScene" uid="uid://jdphw570u4rv" path="res://Menus/Pause Menu/pause_menu.tscn" id="1_owg2g"]
+[ext_resource type="PackedScene" uid="uid://c6e50x2j3c3o" path="res://Menus/Options Menu/options_menu.tscn" id="2_vtdnn"]
+[ext_resource type="PackedScene" uid="uid://dx6ufhbnicn8x" path="res://Menus/Controls Menu/view_controls_menu.tscn" id="3_pngkn"]
+[ext_resource type="PackedScene" uid="uid://cngo2b43nl250" path="res://Menus/Resolution Menu/resolution_menu.tscn" id="4_o45vg"]
+[ext_resource type="PackedScene" uid="uid://de0sspp7ahxba" path="res://Menus/Quit Menu/quit_menu.tscn" id="6_k4l7y"]
+
+[node name="InGameMenus" type="CanvasLayer"]
+process_mode = 2
+script = ExtResource("1_h320p")
+
+[node name="Pause Menu" parent="." instance=ExtResource("1_owg2g")]
+process_mode = 0
+
+[node name="Options Menu" parent="." instance=ExtResource("2_vtdnn")]
+
+[node name="ViewControlsMenu" parent="." instance=ExtResource("3_pngkn")]
+
+[node name="ResolutionMenu" parent="." instance=ExtResource("4_o45vg")]
+
+[node name="QuitMenu" parent="." instance=ExtResource("6_k4l7y")]
+
+[connection signal="OpenOptions" from="Pause Menu" to="." method="OnOpenOptions"]
+[connection signal="QuitButton" from="Pause Menu" to="." method="OnPauseMenuQuitButton"]
+[connection signal="BackButton" from="Options Menu" to="." method="OnOptionsMenuBackButton"]
+[connection signal="ResolutionButton" from="Options Menu" to="." method="OnOptionsMenuResolutionButton"]
+[connection signal="ViewControlsButton" from="Options Menu" to="." method="OnOptionsMenuViewControlsButton"]
+[connection signal="WhenInGame" from="ViewControlsMenu" to="." method="OnViewControlsBackButton"]
+[connection signal="WhenInGame" from="ResolutionMenu" to="." method="OnResolutionMenuBackButton"]
+[connection signal="BackButton" from="QuitMenu" to="." method="OnQuitMenuBackButton"]

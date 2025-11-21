@@ -1,0 +1,63 @@
+[gd_scene load_steps=13 format=3 uid="uid://eaeqmrcxkh7x"]
+
+[ext_resource type="Script" path="res://Enemies/MachineGunTurret/TurretSwitch.cs" id="1_a633d"]
+[ext_resource type="Texture2D" uid="uid://bufb1a2s2gifl" path="res://Enemies/MachineGunTurret/Switch for Machine Gun Pixel.png" id="1_tlmvg"]
+[ext_resource type="PackedScene" uid="uid://dtgcrin3qv0xr" path="res://Sounds/Audio Scene/polyphonic_audio_player.tscn" id="3_1e0x2"]
+[ext_resource type="Script" path="res://Sounds/Audio Scene/AudioLibrary.cs" id="4_ywuel"]
+[ext_resource type="Script" path="res://Sounds/Audio Scene/SoundEffect.cs" id="5_05gjg"]
+[ext_resource type="AudioStream" uid="uid://b1o0xi4wctwl5" path="res://Sounds/Sound Effects/SwitchFlip.wav" id="6_132ft"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_har1d"]
+atlas = ExtResource("1_tlmvg")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lv8il"]
+atlas = ExtResource("1_tlmvg")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_73ya8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_har1d")
+}],
+"loop": false,
+"name": &"off_state",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lv8il")
+}],
+"loop": false,
+"name": &"on_state",
+"speed": 0.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mh3m4"]
+radius = 62.0081
+
+[sub_resource type="Resource" id="Resource_h0802"]
+script = ExtResource("5_05gjg")
+tag = "flip"
+stream = ExtResource("6_132ft")
+
+[sub_resource type="Resource" id="Resource_tu6g1"]
+script = ExtResource("4_ywuel")
+soundEffects = Array[Object]([SubResource("Resource_h0802")])
+
+[node name="TurretSwitch" type="Area2D"]
+script = ExtResource("1_a633d")
+
+[node name="SwitchStates" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_73ya8")
+animation = &"on_state"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_mh3m4")
+
+[node name="PolyphonicAudioPlayer" parent="." instance=ExtResource("3_1e0x2")]
+audioLibrary = SubResource("Resource_tu6g1")
+
+[connection signal="body_entered" from="." to="." method="OnBodyEntered"]
+[connection signal="body_exited" from="." to="." method="OnBodyExited"]

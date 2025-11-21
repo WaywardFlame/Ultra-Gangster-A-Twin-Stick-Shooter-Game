@@ -1,0 +1,84 @@
+[gd_scene load_steps=2 format=3 uid="uid://dx6ufhbnicn8x"]
+
+[ext_resource type="Script" path="res://Menus/Controls Menu/ViewControlsMenu.cs" id="1_oi2ed"]
+
+[node name="ViewControlsMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 610.0
+offset_top = 480.0
+offset_right = -624.0
+offset_bottom = -208.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2, 2)
+script = ExtResource("1_oi2ed")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = -330.0
+offset_top = -253.0
+offset_right = 350.0
+offset_bottom = 140.0
+color = Color(0.501961, 0.501961, 0.501961, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="Back" type="Button" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Back"
+
+[node name="GamepadControls" type="Label" parent="."]
+layout_mode = 0
+offset_left = 80.0
+offset_top = -240.0
+offset_right = 344.0
+offset_bottom = 147.0
+scale = Vector2(0.9, 0.9)
+text = "Gamepad:
+Start - pause
+Left Stick - Move
+Right Stick - Aim
+RT - shoot gun
+LT - dodge
+RB - throw item
+D-Pad Up - Rifle
+D-Pad Down - Pistol
+D-Pad Left - Shotgun
+D-Pad Right - Grenade Launcher
+X - reload
+Y - Switch items
+A - flip switch / confirm (in menus)
+B - back (in menus)"
+
+[node name="MouseAndKeyboardControls" type="Label" parent="."]
+layout_mode = 0
+offset_left = -290.0
+offset_top = -240.0
+offset_right = -4.0
+offset_bottom = 121.0
+scale = Vector2(0.9, 0.9)
+text = "Mouse and Keyboard:
+Esc - pause
+WASD - move
+Move mouse - aim
+Left click - shoot / confirm (in menus)
+Spacebar - dodge
+Right click - throw item
+1 - Pistol
+2 - Rifle
+3 - Shotgun
+4 - Grenade Launcher
+R - reload
+E - Switch items
+F - flip switch"
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Back" to="." method="OnBackPressed"]

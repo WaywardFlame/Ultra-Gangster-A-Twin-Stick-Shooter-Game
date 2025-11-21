@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cqlw7jpunl6fx"
+path="res://.godot/imported/Boss Steps.ogg-53dc5cad5a7d588f9a6f300d0f6ca011.oggvorbisstr"
+
+[deps]
+
+source_file="res://Sounds/Walking/Boss Steps.ogg"
+dest_files=["res://.godot/imported/Boss Steps.ogg-53dc5cad5a7d588f9a6f300d0f6ca011.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

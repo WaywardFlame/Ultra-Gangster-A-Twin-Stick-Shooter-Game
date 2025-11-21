@@ -1,0 +1,45 @@
+[gd_scene load_steps=2 format=3 uid="uid://de0sspp7ahxba"]
+
+[ext_resource type="Script" path="res://Menus/Quit Menu/QuitMenu.cs" id="1_jduci"]
+
+[node name="QuitMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 560.0
+offset_top = 260.0
+offset_right = -624.0
+offset_bottom = -358.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2, 2)
+script = ExtResource("1_jduci")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="Main Menu" type="Button" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+focus_neighbor_bottom = NodePath("../Desktop")
+text = "Main Menu"
+
+[node name="Desktop" type="Button" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+focus_neighbor_top = NodePath("../Main Menu")
+focus_neighbor_bottom = NodePath("../Back")
+text = "Desktop"
+
+[node name="Back" type="Button" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+focus_neighbor_top = NodePath("../Desktop")
+text = "Back"
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Main Menu" to="." method="OnMainMenuPressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Desktop" to="." method="OnDesktopPressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Back" to="." method="OnBackPressed"]

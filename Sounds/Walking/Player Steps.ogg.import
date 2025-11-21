@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://4ww2j4eukc4"
+path="res://.godot/imported/Player Steps.ogg-420de919ce4386194c0a9a6e740d3312.oggvorbisstr"
+
+[deps]
+
+source_file="res://Sounds/Walking/Player Steps.ogg"
+dest_files=["res://.godot/imported/Player Steps.ogg-420de919ce4386194c0a9a6e740d3312.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

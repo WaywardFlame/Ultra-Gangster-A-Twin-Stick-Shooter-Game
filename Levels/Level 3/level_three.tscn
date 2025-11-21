@@ -1,0 +1,1193 @@
+[gd_scene load_steps=74 format=3 uid="uid://okjghicbq2jh"]
+
+[ext_resource type="Texture2D" uid="uid://vde0nffact7i" path="res://Art/32x32 Tileset.png" id="1_ng1da"]
+[ext_resource type="Script" path="res://Levels/Level 3/LevelThree.cs" id="1_t7re1"]
+[ext_resource type="Texture2D" uid="uid://cbkmvwsv1pv1d" path="res://Art/Crate Tiles 64x64.png" id="2_sgy8g"]
+[ext_resource type="PackedScene" uid="uid://2k5hbp0ndkje" path="res://Player/player.tscn" id="3_b3v5w"]
+[ext_resource type="PackedScene" uid="uid://ud4up2q2g6x7" path="res://Enemies/ArmoredEnemy/armored_enemy.tscn" id="3_kftlq"]
+[ext_resource type="Script" path="res://Stats.cs" id="4_x07so"]
+[ext_resource type="Texture2D" uid="uid://bxfpb53pyssxb" path="res://Art/Standard Pixel Bullet.png" id="5_uwagq"]
+[ext_resource type="Texture2D" uid="uid://b4dkuwxhjh2up" path="res://Art/Standard Pixel Shotgun Round.png" id="6_54f5x"]
+[ext_resource type="Script" path="res://Weapon.cs" id="6_gygry"]
+[ext_resource type="PackedScene" uid="uid://wkyc4hqenq5a" path="res://Enemies/Basic Enemy/basic_enemy.tscn" id="7_g2n4q"]
+[ext_resource type="PackedScene" uid="uid://dqbit7y7am75y" path="res://Player/Pickups/pickup_box.tscn" id="7_o16g2"]
+[ext_resource type="Texture2D" uid="uid://dwhdfb7lojga6" path="res://Art/Standard Pixel Grenade Round.png" id="7_v0ubl"]
+[ext_resource type="Texture2D" uid="uid://c600f8r4lp2iu" path="res://Art/Health Pickup Pixel.png" id="8_acdcx"]
+[ext_resource type="Texture2D" uid="uid://1rob6th4x2n8" path="res://Art/Armor Pickup Pixel.png" id="8_i2xgm"]
+[ext_resource type="Script" path="res://Throwable.cs" id="9_mf56p"]
+[ext_resource type="Texture2D" uid="uid://bnvnovdve6kc6" path="res://Art/Rifle Ammo Pickup Pixel.png" id="10_015l8"]
+[ext_resource type="PackedScene" uid="uid://bgwncm7bo46cy" path="res://Levels/elevator_area.tscn" id="10_ln0mf"]
+[ext_resource type="Texture2D" uid="uid://bjcqks4ellawx" path="res://Art/Hand Grenade Box Pixel.png" id="12_ny3hc"]
+[ext_resource type="Texture2D" uid="uid://boldj456f2bvq" path="res://Art/Shotgun Ammo Pickup Pixel.png" id="12_qdnoj"]
+[ext_resource type="Texture2D" uid="uid://bseess2rj0omy" path="res://Art/Thermite Charge Box Pixel.png" id="13_44e5h"]
+[ext_resource type="PackedScene" uid="uid://balbjiihatr4m" path="res://Menus/in_game_menus.tscn" id="21_oqbcq"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xgl78"]
+texture = ExtResource("1_ng1da")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:0/0/physics_layer_0/angular_velocity = 0.0
+1:0/0 = 0
+1:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+1:0/0/physics_layer_0/angular_velocity = 0.0
+3:0/0 = 0
+3:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+3:0/0/physics_layer_0/angular_velocity = 0.0
+4:0/0 = 0
+4:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+4:0/0/physics_layer_0/angular_velocity = 0.0
+6:0/0 = 0
+6:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+6:0/0/physics_layer_0/angular_velocity = 0.0
+7:0/0 = 0
+7:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+7:0/0/physics_layer_0/angular_velocity = 0.0
+8:0/0 = 0
+8:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+8:0/0/physics_layer_0/angular_velocity = 0.0
+0:1/0 = 0
+0:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:1/0/physics_layer_0/angular_velocity = 0.0
+1:1/0 = 0
+1:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+1:1/0/physics_layer_0/angular_velocity = 0.0
+2:1/0 = 0
+2:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+2:1/0/physics_layer_0/angular_velocity = 0.0
+3:1/0 = 0
+3:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+3:1/0/physics_layer_0/angular_velocity = 0.0
+4:1/0 = 0
+4:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+4:1/0/physics_layer_0/angular_velocity = 0.0
+5:1/0 = 0
+5:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+5:1/0/physics_layer_0/angular_velocity = 0.0
+6:1/0 = 0
+6:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+6:1/0/physics_layer_0/angular_velocity = 0.0
+7:1/0 = 0
+7:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+7:1/0/physics_layer_0/angular_velocity = 0.0
+8:1/0 = 0
+8:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+8:1/0/physics_layer_0/angular_velocity = 0.0
+1:2/0 = 0
+1:2/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+1:2/0/physics_layer_0/angular_velocity = 0.0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-10.1875, 7.9375, -10.1875, 2.5625, -7.0625, -0.8125, 6.9375, -0.9375, 10.0625, 2.0625, 9.9375, 7.9375, 4.8125, 12.8125, -4.9375, 12.9375)
+2:2/0 = 0
+2:2/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+2:2/0/physics_layer_0/angular_velocity = 0.0
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-6.9375, -0.9375, 7.0625, -0.9375, 9.9375, 2.0625, 9.9375, 7.8125, 5.0625, 12.9375, -4.9375, 12.8125, -9.9375, 7.9375, -10.0625, 2.1875)
+3:2/0 = 0
+3:2/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+3:2/0/physics_layer_0/angular_velocity = 0.0
+3:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-7.0625, -0.9375, 6.9375, -1.0625, 10.0625, 2.3125, 10.0625, 8.0625, 4.6875, 12.9375, -5.0625, 12.9375, -9.9375, 7.9375, -10.0625, 2.1875)
+4:2/0 = 0
+4:2/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+4:2/0/physics_layer_0/angular_velocity = 0.0
+4:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-7.0625, -1.0625, 6.6875, -0.9375, 9.8125, 2.1875, 9.8125, 8.0625, 4.8125, 13.0625, -4.9375, 13.1875, -9.9375, 8.0625, -10.1875, 2.1875)
+5:2/0 = 0
+5:2/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+5:2/0/physics_layer_0/angular_velocity = 0.0
+5:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-7.1875, -1.0625, 6.8125, -1.0625, 9.8125, 2.0625, 9.9375, 7.9375, 5.0625, 12.8125, -5.1875, 13.0625, -10.0625, 7.6875, -9.9375, 2.4375)
+6:2/0 = 0
+6:2/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+6:2/0/physics_layer_0/angular_velocity = 0.0
+6:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-7.0625, -1.0625, 6.8125, -0.9375, 10.0625, 2.3125, 10.0625, 7.8125, 4.8125, 13.0625, -4.9375, 13.3125, -9.8125, 8.0625, -10.0625, 2.0625)
+8:2/0 = 0
+8:2/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+8:2/0/physics_layer_0/angular_velocity = 0.0
+8:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-14.1875, 16, -13.9375, 2.3125, -12.0625, -9.9375, -7.9375, -13.8125, 16, -13.9375, 16, 16)
+0:3/0 = 0
+0:3/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:3/0/physics_layer_0/angular_velocity = 0.0
+0:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -14.0625, 7.9375, -13.9375, 11.9375, -9.6875, 14.0625, 2.0625, 14.0625, 16, -16, 16)
+2:3/0 = 0
+2:3/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+2:3/0/physics_layer_0/angular_velocity = 0.0
+3:3/0 = 0
+3:3/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+3:3/0/physics_layer_0/angular_velocity = 0.0
+4:3/0 = 0
+4:3/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+4:3/0/physics_layer_0/angular_velocity = 0.0
+6:3/0 = 0
+6:3/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+6:3/0/physics_layer_0/angular_velocity = 0.0
+6:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-11.75, -13, 16, -13.25, 16, 13.25, -11.75, 13)
+7:3/0 = 0
+7:3/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+7:3/0/physics_layer_0/angular_velocity = 0.0
+7:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -13, 11.75, -13.25, 12.25, 13, -16, 13.25)
+8:3/0 = 0
+8:3/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+8:3/0/physics_layer_0/angular_velocity = 0.0
+8:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -12.75, 16, -13, 16, 13, -16, 12.75)
+1:4/0 = 0
+1:4/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+1:4/0/physics_layer_0/angular_velocity = 0.0
+3:4/0 = 0
+3:4/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+3:4/0/physics_layer_0/angular_velocity = 0.0
+3:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+4:4/0 = 0
+4:4/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+4:4/0/physics_layer_0/angular_velocity = 0.0
+4:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+5:4/0 = 0
+5:4/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+5:4/0/physics_layer_0/angular_velocity = 0.0
+5:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+6:4/0 = 0
+6:4/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+6:4/0/physics_layer_0/angular_velocity = 0.0
+6:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+7:4/0 = 0
+7:4/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+7:4/0/physics_layer_0/angular_velocity = 0.0
+7:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+8:4/0 = 0
+8:4/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+8:4/0/physics_layer_0/angular_velocity = 0.0
+8:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+0:5/0 = 0
+0:5/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:5/0/physics_layer_0/angular_velocity = 0.0
+0:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+1:5/0 = 0
+1:5/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+1:5/0/physics_layer_0/angular_velocity = 0.0
+1:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+2:5/0 = 0
+2:5/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+2:5/0/physics_layer_0/angular_velocity = 0.0
+2:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+3:5/0 = 0
+3:5/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+3:5/0/physics_layer_0/angular_velocity = 0.0
+3:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+4:5/0 = 0
+4:5/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+4:5/0/physics_layer_0/angular_velocity = 0.0
+4:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+5:5/0 = 0
+5:5/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+5:5/0/physics_layer_0/angular_velocity = 0.0
+5:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+7:5/0 = 0
+7:5/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+7:5/0/physics_layer_0/angular_velocity = 0.0
+8:5/0 = 0
+8:5/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+8:5/0/physics_layer_0/angular_velocity = 0.0
+0:6/0 = 0
+0:6/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:6/0/physics_layer_0/angular_velocity = 0.0
+1:6/0 = 0
+1:6/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+1:6/0/physics_layer_0/angular_velocity = 0.0
+2:6/0 = 0
+2:6/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+2:6/0/physics_layer_0/angular_velocity = 0.0
+3:6/0 = 0
+3:6/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+3:6/0/physics_layer_0/angular_velocity = 0.0
+4:6/0 = 0
+4:6/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+4:6/0/physics_layer_0/angular_velocity = 0.0
+5:6/0 = 0
+5:6/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+5:6/0/physics_layer_0/angular_velocity = 0.0
+6:6/0 = 0
+6:6/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+6:6/0/physics_layer_0/angular_velocity = 0.0
+7:6/0 = 0
+7:6/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+7:6/0/physics_layer_0/angular_velocity = 0.0
+8:6/0 = 0
+8:6/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+8:6/0/physics_layer_0/angular_velocity = 0.0
+0:7/0 = 0
+0:7/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:7/0/physics_layer_0/angular_velocity = 0.0
+2:7/0 = 0
+2:7/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+2:7/0/physics_layer_0/angular_velocity = 0.0
+2:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-12.25, -12.25, 16, -12, 16, 16, -12.25, 16)
+3:7/0 = 0
+3:7/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+3:7/0/physics_layer_0/angular_velocity = 0.0
+3:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-12.25, -16, 16, -16, 16, 12.25, -12.5, 12)
+4:7/0 = 0
+4:7/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+4:7/0/physics_layer_0/angular_velocity = 0.0
+4:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -12.25, 11.75, -12.5, 12.25, 16, -16, 16)
+5:7/0 = 0
+5:7/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+5:7/0/physics_layer_0/angular_velocity = 0.0
+5:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 12.25, -16, 12.25, 12, -16, 11.75)
+6:7/0 = 0
+6:7/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+6:7/0/physics_layer_0/angular_velocity = 0.0
+6:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -11.75, 16, -11.75, 16, 16, -16, 16)
+7:7/0 = 0
+7:7/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+7:7/0/physics_layer_0/angular_velocity = 0.0
+7:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 12.25, -16, 12.5)
+0:8/0 = 0
+0:8/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:8/0/physics_layer_0/angular_velocity = 0.0
+0:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-12, -12, 12, -12.25, 12.5, 14, -12, 13.75)
+1:8/0 = 0
+1:8/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+1:8/0/physics_layer_0/angular_velocity = 0.0
+1:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-12.0625, -11.6875, -8.9375, -14.9375, -3.1875, -14.9375, -0.5625, -12.0625, 16, -11.8125, 16, 11.6875, -0.3125, 11.6875, -3.3125, 14.6875, -8.9375, 14.6875, -12.1875, 12.0625)
+2:8/0 = 0
+2:8/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+2:8/0/physics_layer_0/angular_velocity = 0.0
+2:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(11.9375, -12.0625, 8.8125, -14.9375, 3.0625, -14.9375, -0.3125, -12.1875, -16, -11.9375, -16, 11.8125, -0.8125, 11.6875, 3.0625, 14.8125, 8.8125, 14.5625, 11.8125, 11.5625)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tggir"]
+texture = ExtResource("2_sgy8g")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:0/0/physics_layer_0/angular_velocity = 0.0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+1:0/0 = 0
+1:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+1:0/0/physics_layer_0/angular_velocity = 0.0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+2:0/0 = 0
+2:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+2:0/0/physics_layer_0/angular_velocity = 0.0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+3:0/0 = 0
+3:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+3:0/0/physics_layer_0/angular_velocity = 0.0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+0:1/0 = 0
+0:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:1/0/physics_layer_0/angular_velocity = 0.0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+1:1/0 = 0
+1:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+1:1/0/physics_layer_0/angular_velocity = 0.0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+2:1/0 = 0
+2:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+2:1/0/physics_layer_0/angular_velocity = 0.0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+3:1/0 = 0
+3:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+3:1/0/physics_layer_0/angular_velocity = 0.0
+3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+0:2/0 = 0
+0:2/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:2/0/physics_layer_0/angular_velocity = 0.0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+1:2/0 = 0
+1:2/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+1:2/0/physics_layer_0/angular_velocity = 0.0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+0:3/0 = 0
+0:3/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:3/0/physics_layer_0/angular_velocity = 0.0
+0:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+1:3/0 = 0
+1:3/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+1:3/0/physics_layer_0/angular_velocity = 0.0
+1:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+
+[sub_resource type="TileSet" id="TileSet_jld5g"]
+tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_xgl78")
+sources/1 = SubResource("TileSetAtlasSource_tggir")
+
+[sub_resource type="Resource" id="Resource_omnpi"]
+resource_local_to_scene = true
+script = ExtResource("6_gygry")
+Gun = "pistol"
+AmmoClip = 10
+AmmoAmount = 10
+HasGun = true
+InfiniteAmmo = true
+AmmoTexture = ExtResource("5_uwagq")
+MaxClip = 10
+MaxAmount = 200
+BulletSpeed = 0
+FireRate = 0.5
+
+[sub_resource type="Resource" id="Resource_mjxxo"]
+resource_local_to_scene = true
+script = ExtResource("6_gygry")
+Gun = "rifle"
+AmmoClip = 30
+AmmoAmount = 60
+HasGun = true
+InfiniteAmmo = false
+AmmoTexture = ExtResource("5_uwagq")
+MaxClip = 30
+MaxAmount = 300
+BulletSpeed = 0
+FireRate = 0.15
+
+[sub_resource type="Resource" id="Resource_25ml2"]
+resource_local_to_scene = true
+script = ExtResource("6_gygry")
+Gun = "shotgun"
+AmmoClip = 6
+AmmoAmount = 12
+HasGun = true
+InfiniteAmmo = false
+AmmoTexture = ExtResource("6_54f5x")
+MaxClip = 6
+MaxAmount = 54
+BulletSpeed = 0
+FireRate = 1.0
+
+[sub_resource type="Resource" id="Resource_1pi4b"]
+resource_local_to_scene = true
+script = ExtResource("6_gygry")
+Gun = "grenade_launcher"
+AmmoClip = 1
+AmmoAmount = 5
+HasGun = false
+InfiniteAmmo = false
+AmmoTexture = ExtResource("7_v0ubl")
+MaxClip = 1
+MaxAmount = 15
+BulletSpeed = 0
+FireRate = 1.0
+
+[sub_resource type="Resource" id="Resource_a2cug"]
+resource_local_to_scene = true
+script = ExtResource("4_x07so")
+invincible = false
+Health = 100
+Armor = 0
+
+[sub_resource type="Resource" id="Resource_u5nwl"]
+resource_local_to_scene = true
+script = ExtResource("9_mf56p")
+Amount = 1
+MaxAmount = 5
+InfiniteAmmo = false
+HasItem = true
+
+[sub_resource type="Resource" id="Resource_b6hl3"]
+resource_local_to_scene = true
+script = ExtResource("9_mf56p")
+Amount = 0
+MaxAmount = 5
+InfiniteAmmo = false
+HasItem = false
+
+[sub_resource type="Resource" id="Resource_e3m8u"]
+resource_local_to_scene = true
+script = ExtResource("9_mf56p")
+Amount = 1
+MaxAmount = 1
+InfiniteAmmo = true
+HasItem = true
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_aojw2"]
+vertices = PackedVector2Array(1484, -2099, 1488, -2131, 1524, -2132, 1644, -2132, 1680, -2099, 1630, -2081, 1602, -2081, 176, -1619, 212, -1620, 332, -1620, 318, -1569, 290, -1569, 1392, -2192, 1392, -2128, 1040, -2128, 1004, -2132, 1040, -2192, 3632, -720, 3632, -592, 3568, -592, 3536, -595, 3536, -685, 496, -2128, 496, -1601, 481, -1601, 432, -1619, 432, -1741, 2480, -1651, 2480, -1537, 2466, -1537, 2444, -1556, 2444, -1646, 2468, -1651, 496, -1171, 496, -481, 482, -481, 432, -531, 432, -621, 484, -1171, 2736, -1011, 2768, -1104, 2832, -1104, 2768, -976, 2736, -1133, 2768, -1168, 108, 45, 144, 80, -48, 80, -12, 45, 1744, -2131, 1828, -2227, 1840, -2227, 1776, -2064, 1740, -2099, 1744, -2253, 1814, -2241, 144, -83, 108, -13, 132, -83, -12, -13, -48, -83, -36, -83, 1680, -2221, 1644, -2222, 368, -1709, 368, -1587, 330, -1557, 332, -1710, 372, -1741, 400, -1043, 432, -1008, 304, -1008, 340, -1043, 340, -1075, 304, -1072, 336, -1075, 2634, -1168, 2676, -1133, 2634, -1153, 304, -1136, 336, -1133, 208, -1072, 176, -1075, 208, -1136, 2314, -1665, 2454, -1665, 2399, -1644, 2324, -1644, 2300, -1651, 3404, -563, 3408, -595, 3472, -653, 3472, -563, 3454, -545, 3426, -545, 3452, -691, 3476, -685, 3408, -685, 3428, -691, 3276, -563, 3280, -595, 3344, -653, 3344, -563, 3326, -545, 3298, -545, 3324, -691, 3348, -685, 3280, -685, 3300, -691, 300, -499, 304, -531, 368, -589, 368, -499, 350, -481, 322, -481, 372, -621, 304, -621, 324, -627, 348, -627, 172, -499, 176, -531, 240, -589, 240, -499, 222, -481, 194, -481, 244, -621, 176, -621, 196, -627, 220, -627, 470, -1586, 449, -1569, 428, -1587, 428, -1619, 1814, -2259, 1796, -2259, 1642, -2273, 1782, -2273, 1684, -2253, 1936, -1712, 1936, -1616, 1900, -1619, 1900, -1677, 1840, -1712, 1716, -1677, 2324, -1556, 2454, -1525, 2416, -1520, 2352, -1520, 2314, -1525, 2302, -1537, 2288, -1552, 3466, -720, 3466, -705, 1488, -2253, 1524, -2220, 176, -1741, 212, -1708, 1564, -2259, 1568, -2263, 1572, -2259, 1596, -2259, 1600, -2263, 1604, -2259, 1599, -2220, 1642, -2288, 1782, -2288, 1684, -2221, 1628, -2259, 1428, -2253, 1428, -2221, 1424, -2221, 1484, -2131, 1740, -2131, 2288, -1616, 2288, -1651, 2314, -1680, 2454, -1680, 2454, -1520, 2416, -1168, 2582, -1168, 2582, -1153, 2544, -1133, 2484, -1133, 2620, -1139, 2676, -1101, 2672, -1101, 2596, -1139, 2544, -1011, 2672, -1043, 2676, -1043, 2676, -1011, 2622, -993, 2594, -993, 2484, -1101, 2480, -1101, 2352, -1104, 2430, -993, 2480, -1043, 2484, -1043, 2484, -1011, 2442, -981, 3184, -720, 3286, -720, 3286, -705, 3220, -685, 3338, -705, 3338, -720, 3414, -720, 3414, -705, 3476, -653, 3348, -653, 3184, -656, 3220, -653, 3216, -653, 3276, -595, 3404, -595, 3532, -563, 3532, -595, 3568, -528, 3466, -528, 3466, -533, 3414, -533, 3414, -528, 3338, -528, 3338, -533, 3286, -533, 3286, -528, 3184, -528, 3216, -563, 2634, -976, 2634, -981, 2582, -981, 2582, -976, 2442, -976, 2402, -993, 2400, -991, 2398, -993, 2352, -1040, 2370, -993, 2368, -991, 2366, -993, 2352, -993, 2314, -1040, 2314, -1045, 2308, -1051, 2314, -1057, 2314, -1077, 2308, -1083, 2314, -1089, 2314, -1104, 2314, -1520, 2288, -1537, 1936, -1552, 1936, -1520, 1680, -1520, 1716, -1619, 1642, -2064, 1642, -2069, 1600, -2079, 1598, -2081, 1570, -2081, 1568, -2079, 1566, -2081, 1526, -2069, 1526, -2064, 1392, -2064, 1424, -2099, 1040, -2113, 1026, -2113, 884, -2132, 1014, -2101, 874, -2096, 874, -2101, 1014, -2096, 884, -2220, 862, -2113, 848, -2128, 848, -2192, 860, -2227, 874, -2241, 848, -2113, 372, -1709, 116, -1741, 116, -1709, 112, -1709, 80, -1712, 80, -1776, 226, -1569, 172, -1587, 172, -1619, 254, -1569, 470, -1569, 438, -1554, 438, -1552, 330, -1552, 288, -1567, 286, -1569, 258, -1569, 256, -1567, 214, -1557, 214, -1552, 80, -1552, 112, -1587, 304, -1200, 470, -1200, 470, -1185, 400, -1165, 340, -1165, 372, -589, 244, -589, 116, -621, 116, -589, 112, -589, 80, -592, 80, -656, 172, -531, 300, -531, 428, -499, 428, -531, 470, -469, 470, -464, 362, -464, 362, -469, 310, -469, 234, -464, 234, -469, 310, -464, 182, -469, 80, -464, 112, -499, 182, -464, 80, -112, 118, -112, 118, -97, -22, -97, -22, -112, 16, -112, 16, -592, 182, -656, 182, -641, 234, -641, 234, -656, 310, -656, 310, -641, 362, -641, 362, -656, 432, -656, 340, -1133, 116, -1165, 116, -1133, 112, -1133, 172, -1043, 172, -1075, 208, -1008, 106, -1008, 106, -1013, 112, -1043, 94, -1025, 80, -1025, 80, -1072, 42, -1072, 42, -1077, 30, -1089, 16, -1089, 16, -1712, 214, -1776, 214, -1761, 252, -1747, 256, -1751, 260, -1747, 284, -1747, 288, -1751, 292, -1747, 287, -1708, 330, -1761, 330, -1776, 432, -1776, 848, -2227, 874, -2256, 1014, -2256, 1014, -2241, 1004, -2222, 959, -2220, 1028, -2227, 1040, -2227, 1392, -2288, 1526, -2288, 1526, -2273, 3184, -592, 2832, -656, 2768, -592, 1540, -2259, 176, -1165, 208, -1200, 80, -1200, 1680, -1712, 1776, -1712, 1538, -2081, 432, -2192, 316, -1747, 228, -1747)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3, 4, 5, 6), PackedInt32Array(7, 8, 9, 10, 11), PackedInt32Array(12, 13, 14, 15, 16), PackedInt32Array(17, 18, 19, 20, 21), PackedInt32Array(22, 23, 24, 25, 26), PackedInt32Array(27, 28, 29, 30, 31, 32), PackedInt32Array(33, 34, 35, 36, 37, 38), PackedInt32Array(39, 40, 41, 42), PackedInt32Array(40, 39, 43, 44), PackedInt32Array(45, 46, 47, 48), PackedInt32Array(49, 50, 51, 52, 53), PackedInt32Array(50, 49, 54, 55), PackedInt32Array(56, 46, 45, 57, 58), PackedInt32Array(59, 48, 47, 60, 61), PackedInt32Array(62, 4, 3, 63), PackedInt32Array(9, 64, 65, 66, 10), PackedInt32Array(64, 9, 67, 68), PackedInt32Array(69, 70, 71, 72), PackedInt32Array(73, 72, 71, 74, 75), PackedInt32Array(76, 44, 43, 77, 78), PackedInt32Array(79, 80, 75, 74, 81, 82, 83), PackedInt32Array(84, 85, 32, 31, 86, 87, 88), PackedInt32Array(89, 90, 91, 92, 93, 94), PackedInt32Array(95, 96, 91, 90, 97, 98), PackedInt32Array(99, 100, 101, 102, 103, 104), PackedInt32Array(105, 106, 101, 100, 107, 108), PackedInt32Array(109, 110, 111, 112, 113, 114), PackedInt32Array(115, 111, 110, 116, 117, 118), PackedInt32Array(119, 120, 121, 122, 123, 124), PackedInt32Array(125, 121, 120, 126, 127, 128), PackedInt32Array(25, 24, 129, 130, 131, 132), PackedInt32Array(133, 55, 54, 134), PackedInt32Array(135, 136, 134, 54, 137), PackedInt32Array(138, 139, 140, 141), PackedInt32Array(142, 138, 141, 143), PackedInt32Array(144, 30, 29, 145, 146, 147, 148, 149, 150), PackedInt32Array(151, 17, 21, 96, 152), PackedInt32Array(95, 152, 96), PackedInt32Array(2, 1, 153, 154), PackedInt32Array(8, 7, 155, 156), PackedInt32Array(157, 158, 159), PackedInt32Array(160, 161, 162, 163), PackedInt32Array(135, 164, 165, 136), PackedInt32Array(135, 137, 166, 62, 63, 167), PackedInt32Array(168, 169, 170), PackedInt32Array(0, 171, 1), PackedInt32Array(53, 172, 49), PackedInt32Array(173, 174, 88, 87, 144), PackedInt32Array(84, 175, 176, 85), PackedInt32Array(145, 177, 146), PackedInt32Array(178, 179, 180, 181, 182), PackedInt32Array(183, 77, 184, 185, 181, 186), PackedInt32Array(187, 188, 189, 190, 191, 192), PackedInt32Array(188, 187, 181, 185), PackedInt32Array(178, 182, 193, 194, 195), PackedInt32Array(196, 197, 198, 199, 200), PackedInt32Array(201, 202, 203, 107, 204), PackedInt32Array(205, 206, 207, 208, 97, 106), PackedInt32Array(96, 209, 91), PackedInt32Array(208, 98, 97), PackedInt32Array(105, 205, 106), PackedInt32Array(106, 210, 101), PackedInt32Array(203, 108, 107), PackedInt32Array(211, 201, 204, 212, 213), PackedInt32Array(99, 214, 100), PackedInt32Array(89, 215, 90), PackedInt32Array(216, 217, 20, 19, 218), PackedInt32Array(216, 218, 219, 220, 92), PackedInt32Array(89, 221, 222, 223, 224, 102), PackedInt32Array(99, 225, 226, 227, 228), PackedInt32Array(39, 42, 229, 230, 190), PackedInt32Array(187, 231, 232, 233, 200, 199), PackedInt32Array(234, 235, 236, 237, 195), PackedInt32Array(238, 239, 240, 237), PackedInt32Array(240, 241, 237), PackedInt32Array(237, 242, 243), PackedInt32Array(243, 244, 245, 237), PackedInt32Array(246, 247, 248, 195, 237), PackedInt32Array(248, 249, 195), PackedInt32Array(147, 250, 148), PackedInt32Array(149, 251, 150), PackedInt32Array(140, 252, 253, 254, 255), PackedInt32Array(53, 52, 256, 257, 4), PackedInt32Array(6, 258, 259), PackedInt32Array(260, 261, 262), PackedInt32Array(0, 263, 264, 265, 266), PackedInt32Array(14, 267, 268, 15), PackedInt32Array(269, 15, 268, 270, 271, 272), PackedInt32Array(270, 273, 271), PackedInt32Array(274, 269, 272, 275, 276, 277, 278, 279), PackedInt32Array(275, 280, 276), PackedInt32Array(68, 281, 64), PackedInt32Array(282, 283, 284, 285, 286), PackedInt32Array(287, 288, 289, 7, 290), PackedInt32Array(129, 291, 130), PackedInt32Array(131, 292, 293, 294, 66, 65), PackedInt32Array(11, 295, 296), PackedInt32Array(297, 298, 290), PackedInt32Array(288, 299, 300, 301, 302), PackedInt32Array(303, 304, 305, 306, 307), PackedInt32Array(115, 308, 111), PackedInt32Array(125, 309, 121), PackedInt32Array(310, 311, 312, 313, 314), PackedInt32Array(119, 315, 120), PackedInt32Array(109, 316, 110), PackedInt32Array(317, 318, 36, 35, 319), PackedInt32Array(112, 317, 319, 320, 321, 322), PackedInt32Array(112, 322, 113), PackedInt32Array(122, 109, 114, 323, 324, 325), PackedInt32Array(323, 326, 324), PackedInt32Array(122, 325, 123), PackedInt32Array(119, 124, 327, 328, 329), PackedInt32Array(327, 330, 328), PackedInt32Array(331, 332, 333, 59, 61, 334), PackedInt32Array(334, 335, 336), PackedInt32Array(336, 337, 313, 328), PackedInt32Array(310, 314, 338, 339, 126), PackedInt32Array(125, 340, 341, 342, 343, 116), PackedInt32Array(115, 344, 345, 346, 37), PackedInt32Array(307, 347, 80, 79, 303), PackedInt32Array(348, 349, 350), PackedInt32Array(351, 352, 82, 81, 353), PackedInt32Array(351, 353, 354, 355, 356), PackedInt32Array(356, 357, 358, 359, 350), PackedInt32Array(359, 360, 361, 350), PackedInt32Array(362, 363, 364, 285, 301), PackedInt32Array(286, 365, 366, 155, 282), PackedInt32Array(367, 368, 369), PackedInt32Array(370, 371, 372, 373), PackedInt32Array(374, 375, 376, 26, 68), PackedInt32Array(277, 377, 278), PackedInt32Array(279, 378, 379, 380, 381, 382, 274), PackedInt32Array(381, 383, 384, 16, 15), PackedInt32Array(385, 386, 387, 153, 168), PackedInt32Array(92, 220, 93), PackedInt32Array(89, 94, 221), PackedInt32Array(102, 224, 103), PackedInt32Array(99, 104, 225), PackedInt32Array(228, 227, 388, 213), PackedInt32Array(389, 211, 213, 388, 390), PackedInt32Array(389, 390, 42, 41), PackedInt32Array(356, 355, 357), PackedInt32Array(131, 130, 292), PackedInt32Array(7, 11, 296), PackedInt32Array(7, 296, 297), PackedInt32Array(7, 297, 290), PackedInt32Array(288, 287, 299), PackedInt32Array(167, 63, 163, 162), PackedInt32Array(160, 163, 154, 159), PackedInt32Array(157, 159, 154), PackedInt32Array(391, 157, 154, 153), PackedInt32Array(387, 391, 153), PackedInt32Array(12, 385, 168, 170), PackedInt32Array(12, 170, 266, 13), PackedInt32Array(190, 230, 191), PackedInt32Array(187, 192, 231), PackedInt32Array(58, 57, 59, 333), PackedInt32Array(331, 334, 336), PackedInt32Array(328, 331, 336), PackedInt32Array(329, 328, 313, 312), PackedInt32Array(126, 339, 127), PackedInt32Array(125, 128, 340), PackedInt32Array(116, 343, 117), PackedInt32Array(115, 118, 344), PackedInt32Array(38, 37, 346), PackedInt32Array(38, 346, 70), PackedInt32Array(38, 70, 69, 306, 305), PackedInt32Array(83, 82, 392, 393), PackedInt32Array(394, 393, 392, 348), PackedInt32Array(183, 78, 77), PackedInt32Array(180, 186, 181), PackedInt32Array(348, 350, 361, 362, 394), PackedInt32Array(236, 238, 237), PackedInt32Array(237, 245, 246), PackedInt32Array(139, 173, 144, 150, 252), PackedInt32Array(197, 196, 234, 195, 194), PackedInt32Array(178, 195, 147, 146), PackedInt32Array(140, 139, 252), PackedInt32Array(255, 254, 395, 143), PackedInt32Array(143, 395, 396), PackedInt32Array(142, 143, 396), PackedInt32Array(51, 142, 396, 52), PackedInt32Array(4, 257, 5), PackedInt32Array(0, 6, 259), PackedInt32Array(0, 259, 260), PackedInt32Array(0, 260, 262), PackedInt32Array(0, 262, 397), PackedInt32Array(0, 397, 263), PackedInt32Array(266, 265, 13), PackedInt32Array(380, 383, 381), PackedInt32Array(277, 276, 22, 398), PackedInt32Array(376, 398, 22), PackedInt32Array(376, 22, 26), PackedInt32Array(399, 374, 68, 67, 373), PackedInt32Array(372, 399, 373), PackedInt32Array(370, 373, 156, 369), PackedInt32Array(367, 369, 156), PackedInt32Array(400, 367, 156, 155), PackedInt32Array(366, 400, 155), PackedInt32Array(285, 284, 302, 301), PackedInt32Array(362, 301, 394)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(196, 128, 196, -164, 128, -164, 130, -413, 546, -411, 549, -1250, 130, -1252, 133, -1501, 548, -1498, 546, -2078, 795, -2076, 795, -2045, 1092, -2045, 1092, -2076, 1340, -2076, 1340, -2013, 1726, -2010, 1727, -1764, 1630, -1766, 1628, -1466, 1989, -1468, 1989, -1501, 2233, -1501, 2232, -1471, 2301, -1469, 2301, -1219, 2233, -1221, 2235, -924, 2716, -921, 2716, -540, 3131, -539, 3131, -477, 3685, -474, 3684, -771, 3129, -771, 3132, -710, 2885, -708, 2884, -1219, 2466, -1219, 2470, -1469, 2535, -1468, 2532, -1734, 2239, -1733, 2236, -1669, 1985, -1669, 1988, -1764, 1890, -1764, 1892, -2346, 1340, -2341, 1340, -2247, 1092, -2244, 1092, -2308, 798, -2308, 795, -2243, 380, -2244, 378, -1826, -38, -1825, -37, -954, 381, -957, 381, -707, -40, -708, -37, -163, -98, -161, -104, 135)])
+source_geometry_mode = 1
+source_geometry_group_name = &"navigation"
+agent_radius = 16.0
+
+[sub_resource type="Resource" id="Resource_hl2du"]
+resource_local_to_scene = true
+script = ExtResource("4_x07so")
+invincible = false
+Health = 100
+Armor = 0
+
+[sub_resource type="Resource" id="Resource_pecgo"]
+resource_local_to_scene = true
+script = ExtResource("6_gygry")
+Gun = "pistol"
+AmmoClip = 10
+AmmoAmount = 0
+HasGun = true
+InfiniteAmmo = true
+AmmoTexture = ExtResource("5_uwagq")
+MaxClip = 10
+MaxAmount = 0
+BulletSpeed = 300
+FireRate = 0.5
+
+[sub_resource type="Resource" id="Resource_cbuvi"]
+resource_local_to_scene = true
+script = ExtResource("6_gygry")
+Gun = "rifle"
+AmmoClip = 30
+AmmoAmount = 0
+HasGun = true
+InfiniteAmmo = true
+AmmoTexture = ExtResource("5_uwagq")
+MaxClip = 30
+MaxAmount = 0
+BulletSpeed = 250
+FireRate = 0.15
+
+[sub_resource type="Resource" id="Resource_j83sn"]
+resource_local_to_scene = true
+script = ExtResource("4_x07so")
+invincible = false
+Health = 100
+Armor = 0
+
+[sub_resource type="Resource" id="Resource_03u8s"]
+resource_local_to_scene = true
+script = ExtResource("6_gygry")
+Gun = "pistol"
+AmmoClip = 10
+AmmoAmount = 0
+HasGun = true
+InfiniteAmmo = true
+AmmoTexture = ExtResource("5_uwagq")
+MaxClip = 10
+MaxAmount = 0
+BulletSpeed = 300
+FireRate = 0.5
+
+[sub_resource type="Resource" id="Resource_r315w"]
+resource_local_to_scene = true
+script = ExtResource("6_gygry")
+Gun = "rifle"
+AmmoClip = 30
+AmmoAmount = 0
+HasGun = true
+InfiniteAmmo = true
+AmmoTexture = ExtResource("5_uwagq")
+MaxClip = 30
+MaxAmount = 0
+BulletSpeed = 250
+FireRate = 0.15
+
+[sub_resource type="Resource" id="Resource_6851i"]
+resource_local_to_scene = true
+script = ExtResource("4_x07so")
+invincible = false
+Health = 100
+Armor = 0
+
+[sub_resource type="Resource" id="Resource_ye22p"]
+resource_local_to_scene = true
+script = ExtResource("6_gygry")
+Gun = "pistol"
+AmmoClip = 10
+AmmoAmount = 0
+HasGun = true
+InfiniteAmmo = true
+AmmoTexture = ExtResource("5_uwagq")
+MaxClip = 10
+MaxAmount = 0
+BulletSpeed = 300
+FireRate = 0.5
+
+[sub_resource type="Resource" id="Resource_btn8i"]
+resource_local_to_scene = true
+script = ExtResource("6_gygry")
+Gun = "rifle"
+AmmoClip = 30
+AmmoAmount = 0
+HasGun = true
+InfiniteAmmo = true
+AmmoTexture = ExtResource("5_uwagq")
+MaxClip = 30
+MaxAmount = 0
+BulletSpeed = 250
+FireRate = 0.15
+
+[sub_resource type="Resource" id="Resource_f0vyo"]
+resource_local_to_scene = true
+script = ExtResource("4_x07so")
+invincible = false
+Health = 100
+Armor = 0
+
+[sub_resource type="Resource" id="Resource_xwrru"]
+resource_local_to_scene = true
+script = ExtResource("6_gygry")
+Gun = "pistol"
+AmmoClip = 10
+AmmoAmount = 0
+HasGun = true
+InfiniteAmmo = true
+AmmoTexture = ExtResource("5_uwagq")
+MaxClip = 10
+MaxAmount = 0
+BulletSpeed = 300
+FireRate = 0.5
+
+[sub_resource type="Resource" id="Resource_sakk0"]
+resource_local_to_scene = true
+script = ExtResource("6_gygry")
+Gun = "rifle"
+AmmoClip = 30
+AmmoAmount = 0
+HasGun = true
+InfiniteAmmo = true
+AmmoTexture = ExtResource("5_uwagq")
+MaxClip = 30
+MaxAmount = 0
+BulletSpeed = 250
+FireRate = 0.15
+
+[sub_resource type="Resource" id="Resource_qttac"]
+resource_local_to_scene = true
+script = ExtResource("4_x07so")
+invincible = false
+Health = 100
+Armor = 0
+
+[sub_resource type="Resource" id="Resource_xayfo"]
+resource_local_to_scene = true
+script = ExtResource("6_gygry")
+Gun = "pistol"
+AmmoClip = 10
+AmmoAmount = 0
+HasGun = true
+InfiniteAmmo = true
+AmmoTexture = ExtResource("5_uwagq")
+MaxClip = 10
+MaxAmount = 0
+BulletSpeed = 300
+FireRate = 0.5
+
+[sub_resource type="Resource" id="Resource_1qrxs"]
+resource_local_to_scene = true
+script = ExtResource("6_gygry")
+Gun = "rifle"
+AmmoClip = 30
+AmmoAmount = 0
+HasGun = true
+InfiniteAmmo = true
+AmmoTexture = ExtResource("5_uwagq")
+MaxClip = 30
+MaxAmount = 0
+BulletSpeed = 250
+FireRate = 0.15
+
+[sub_resource type="Resource" id="Resource_au8vf"]
+resource_local_to_scene = true
+script = ExtResource("4_x07so")
+invincible = false
+Health = 100
+Armor = 0
+
+[sub_resource type="Resource" id="Resource_w3d2v"]
+resource_local_to_scene = true
+script = ExtResource("6_gygry")
+Gun = "pistol"
+AmmoClip = 10
+AmmoAmount = 0
+HasGun = true
+InfiniteAmmo = true
+AmmoTexture = ExtResource("5_uwagq")
+MaxClip = 10
+MaxAmount = 0
+BulletSpeed = 300
+FireRate = 0.5
+
+[sub_resource type="Resource" id="Resource_exg2i"]
+resource_local_to_scene = true
+script = ExtResource("6_gygry")
+Gun = "rifle"
+AmmoClip = 30
+AmmoAmount = 0
+HasGun = true
+InfiniteAmmo = true
+AmmoTexture = ExtResource("5_uwagq")
+MaxClip = 30
+MaxAmount = 0
+BulletSpeed = 250
+FireRate = 0.15
+
+[sub_resource type="Resource" id="Resource_wbbee"]
+resource_local_to_scene = true
+script = ExtResource("4_x07so")
+invincible = false
+Health = 100
+Armor = 0
+
+[sub_resource type="Resource" id="Resource_0ocie"]
+resource_local_to_scene = true
+script = ExtResource("6_gygry")
+Gun = "pistol"
+AmmoClip = 10
+AmmoAmount = 0
+HasGun = true
+InfiniteAmmo = true
+AmmoTexture = ExtResource("5_uwagq")
+MaxClip = 10
+MaxAmount = 0
+BulletSpeed = 300
+FireRate = 0.5
+
+[sub_resource type="Resource" id="Resource_eaqvu"]
+resource_local_to_scene = true
+script = ExtResource("6_gygry")
+Gun = "rifle"
+AmmoClip = 30
+AmmoAmount = 0
+HasGun = true
+InfiniteAmmo = true
+AmmoTexture = ExtResource("5_uwagq")
+MaxClip = 30
+MaxAmount = 0
+BulletSpeed = 250
+FireRate = 0.15
+
+[sub_resource type="Resource" id="Resource_mbbh5"]
+resource_local_to_scene = true
+script = ExtResource("4_x07so")
+invincible = false
+Health = 100
+Armor = 0
+
+[sub_resource type="Resource" id="Resource_b14p5"]
+resource_local_to_scene = true
+script = ExtResource("6_gygry")
+Gun = "pistol"
+AmmoClip = 10
+AmmoAmount = 0
+HasGun = true
+InfiniteAmmo = true
+AmmoTexture = ExtResource("5_uwagq")
+MaxClip = 10
+MaxAmount = 0
+BulletSpeed = 300
+FireRate = 0.5
+
+[sub_resource type="Resource" id="Resource_io7bo"]
+resource_local_to_scene = true
+script = ExtResource("6_gygry")
+Gun = "rifle"
+AmmoClip = 30
+AmmoAmount = 0
+HasGun = true
+InfiniteAmmo = true
+AmmoTexture = ExtResource("5_uwagq")
+MaxClip = 30
+MaxAmount = 0
+BulletSpeed = 250
+FireRate = 0.15
+
+[sub_resource type="Resource" id="Resource_nmonl"]
+resource_local_to_scene = true
+script = ExtResource("4_x07so")
+invincible = false
+Health = 100
+Armor = 0
+
+[sub_resource type="Resource" id="Resource_v4jc4"]
+resource_local_to_scene = true
+script = ExtResource("6_gygry")
+Gun = "pistol"
+AmmoClip = 10
+AmmoAmount = 0
+HasGun = true
+InfiniteAmmo = true
+AmmoTexture = ExtResource("5_uwagq")
+MaxClip = 10
+MaxAmount = 0
+BulletSpeed = 300
+FireRate = 0.5
+
+[sub_resource type="Resource" id="Resource_gomuo"]
+resource_local_to_scene = true
+script = ExtResource("6_gygry")
+Gun = "rifle"
+AmmoClip = 30
+AmmoAmount = 0
+HasGun = true
+InfiniteAmmo = true
+AmmoTexture = ExtResource("5_uwagq")
+MaxClip = 30
+MaxAmount = 0
+BulletSpeed = 250
+FireRate = 0.15
+
+[sub_resource type="Resource" id="Resource_wvltc"]
+resource_local_to_scene = true
+script = ExtResource("4_x07so")
+invincible = false
+Health = 100
+Armor = 0
+
+[sub_resource type="Resource" id="Resource_va0mj"]
+resource_local_to_scene = true
+script = ExtResource("6_gygry")
+Gun = "pistol"
+AmmoClip = 10
+AmmoAmount = 0
+HasGun = true
+InfiniteAmmo = true
+AmmoTexture = ExtResource("5_uwagq")
+MaxClip = 10
+MaxAmount = 0
+BulletSpeed = 300
+FireRate = 0.5
+
+[sub_resource type="Resource" id="Resource_eyhp2"]
+resource_local_to_scene = true
+script = ExtResource("6_gygry")
+Gun = "rifle"
+AmmoClip = 30
+AmmoAmount = 0
+HasGun = true
+InfiniteAmmo = true
+AmmoTexture = ExtResource("5_uwagq")
+MaxClip = 30
+MaxAmount = 0
+BulletSpeed = 250
+FireRate = 0.15
+
+[sub_resource type="Resource" id="Resource_kv755"]
+resource_local_to_scene = true
+script = ExtResource("4_x07so")
+invincible = false
+Health = 250
+Armor = 300
+
+[sub_resource type="Resource" id="Resource_g14jd"]
+resource_local_to_scene = true
+script = ExtResource("6_gygry")
+Gun = "machine_gun"
+AmmoClip = 100
+AmmoAmount = 0
+HasGun = true
+InfiniteAmmo = true
+AmmoTexture = ExtResource("5_uwagq")
+MaxClip = 100
+MaxAmount = 0
+BulletSpeed = 250
+FireRate = 0.1
+
+[sub_resource type="Resource" id="Resource_aww8b"]
+resource_local_to_scene = true
+script = ExtResource("4_x07so")
+invincible = false
+Health = 250
+Armor = 300
+
+[sub_resource type="Resource" id="Resource_2f823"]
+resource_local_to_scene = true
+script = ExtResource("6_gygry")
+Gun = "machine_gun"
+AmmoClip = 100
+AmmoAmount = 0
+HasGun = true
+InfiniteAmmo = true
+AmmoTexture = ExtResource("5_uwagq")
+MaxClip = 100
+MaxAmount = 0
+BulletSpeed = 250
+FireRate = 0.1
+
+[sub_resource type="Resource" id="Resource_4vp27"]
+resource_local_to_scene = true
+script = ExtResource("4_x07so")
+invincible = false
+Health = 250
+Armor = 300
+
+[sub_resource type="Resource" id="Resource_kuafk"]
+resource_local_to_scene = true
+script = ExtResource("6_gygry")
+Gun = "machine_gun"
+AmmoClip = 100
+AmmoAmount = 0
+HasGun = true
+InfiniteAmmo = true
+AmmoTexture = ExtResource("5_uwagq")
+MaxClip = 100
+MaxAmount = 0
+BulletSpeed = 250
+FireRate = 0.1
+
+[sub_resource type="Resource" id="Resource_tc3p4"]
+resource_local_to_scene = true
+script = ExtResource("4_x07so")
+invincible = false
+Health = 250
+Armor = 300
+
+[sub_resource type="Resource" id="Resource_u8lph"]
+resource_local_to_scene = true
+script = ExtResource("6_gygry")
+Gun = "machine_gun"
+AmmoClip = 100
+AmmoAmount = 0
+HasGun = true
+InfiniteAmmo = true
+AmmoTexture = ExtResource("5_uwagq")
+MaxClip = 100
+MaxAmount = 0
+BulletSpeed = 250
+FireRate = 0.1
+
+[sub_resource type="Resource" id="Resource_fojrv"]
+resource_local_to_scene = true
+script = ExtResource("4_x07so")
+invincible = false
+Health = 250
+Armor = 300
+
+[sub_resource type="Resource" id="Resource_qxa5b"]
+resource_local_to_scene = true
+script = ExtResource("6_gygry")
+Gun = "machine_gun"
+AmmoClip = 100
+AmmoAmount = 0
+HasGun = true
+InfiniteAmmo = true
+AmmoTexture = ExtResource("5_uwagq")
+MaxClip = 100
+MaxAmount = 0
+BulletSpeed = 250
+FireRate = 0.1
+
+[node name="LevelThree" type="Node2D"]
+script = ExtResource("1_t7re1")
+
+[node name="TileMap" type="TileMap" parent="." groups=["navigation"]]
+tile_set = SubResource("TileSet_jld5g")
+format = 2
+layer_0/name = "Walls and Objects"
+layer_0/z_index = -1
+layer_0/tile_data = PackedInt32Array(196608, 262144, 5, 196609, 262144, 5, 196610, 262144, 5, 196611, 262144, 5, 196612, 262144, 5, 262143, 262144, 5, 262142, 262144, 5, 196613, 196608, 5, 262141, 131072, 5, 196605, 196608, 4, 131069, 196608, 4, 65533, 196608, 4, -3, 196608, 4, 131077, 393216, 4, 65541, 393216, 4, 5, 393216, 4, -65531, 393216, 4, -65539, 196608, 4, -131075, 196608, 4, -196611, 196608, 4, -131067, 393216, 4, -196603, 393216, 4, -262139, 393216, 4, -327675, 65536, 5, -262147, 0, 5, -262146, 327680, 5, -327676, 327680, 5, -262145, 327680, 4, -327677, 458752, 4, 0, 393216, 3, 2, 458752, 3, 1, 524288, 3, -196610, 131072, 2, -262140, 131072, 2, -327681, 196608, 4, -393217, 196608, 4, -458753, 196608, 4, -524289, 196608, 4, -589825, 196608, 4, -655361, 196608, 4, -720897, 196608, 4, -786433, 196608, 4, -393213, 393216, 4, -458749, 393216, 4, -524285, 393216, 4, -589821, 393216, 4, -655357, 393216, 4, -720893, 393216, 4, -786429, 393216, 4, -851965, 393216, 4, -917501, 524288, 4, -851969, 196608, 4, -917505, 196608, 4, -983041, 196608, 4, -1048577, 196608, 4, -1114113, 196608, 4, -1179649, 196608, 4, -1245185, 196608, 4, -1310721, 196608, 4, -1376257, 0, 5, -1441792, 327680, 5, -1441791, 327680, 5, -1441790, 327680, 5, -1441789, 327680, 5, -1441788, 327680, 5, -1441787, 327680, 5, -1441786, 327680, 5, -1441785, 327680, 5, -1441784, 327680, 5, -1441783, 327680, 5, -1441782, 327680, 5, -1441781, 327680, 5, -917500, 262144, 5, -917499, 262144, 5, -917498, 262144, 5, -917497, 262144, 5, -917496, 262144, 5, -917495, 262144, 5, -917494, 262144, 5, -917493, 262144, 5, -1245180, 393216, 1342177283, -1245176, 393216, 1342177283, -1245172, 393216, 1342177283, -1114108, 458752, 1342177283, -1114104, 458752, 1342177283, -1114100, 458752, 1342177283, -1179636, 524288, 1342177283, -1179640, 524288, 1342177283, -1179644, 524288, 1342177283, -917492, 262144, 5, -917491, 262144, 5, -917490, 262144, 5, -917489, 262144, 5, -917488, 196608, 5, -983024, 393216, 4, -1048560, 393216, 4, -1114096, 393216, 4, -1179632, 393216, 4, -1245168, 393216, 4, -1310704, 393216, 4, -1376240, 393216, 4, -1441776, 393216, 4, -1441780, 327680, 4, -1376256, 1, 0, -1376255, 65537, 0, -1310720, 1, 1, -1310719, 65537, 1, -1376250, 65536, 2, -983030, 262144, 2, -983034, 196608, 2, -1376246, 393216, 2, -983025, 327680, 2, -1507316, 196608, 4, -1572852, 196608, 4, -1638388, 196608, 4, -1703924, 196608, 4, -1769460, 196608, 4, -1834996, 196608, 4, -1900532, 196608, 4, -1966068, 196608, 4, -1507312, 393216, 4, -1572848, 393216, 4, -1638384, 393216, 4, -1703920, 393216, 4, -1769456, 393216, 4, -1834992, 393216, 4, -1900528, 393216, 4, -1966064, 393216, 4, -2031604, 262144, 4, -2031605, 262144, 5, -2031606, 262144, 5, -2031607, 262144, 5, -2031608, 262144, 5, -2031609, 262144, 5, -2031610, 262144, 5, -2031611, 262144, 5, -2031612, 262144, 5, -2031613, 262144, 5, -2031614, 262144, 5, -2031615, 262144, 5, -2031616, 262144, 5, -1966081, 131072, 5, -2031617, 196608, 4, -2097153, 196608, 4, -2162689, 196608, 4, -2228225, 196608, 4, -2293761, 196608, 4, -2359297, 196608, 4, -2424833, 196608, 4, -2031600, 393216, 4, -2097136, 393216, 4, -2162672, 393216, 4, -2228208, 393216, 4, -2293744, 393216, 4, -2359280, 393216, 4, -2424816, 393216, 4, -2490352, 393216, 4, -2555888, 65536, 5, -2555889, 327680, 5, -2555890, 327680, 5, -2555891, 327680, 5, -2555892, 327680, 5, -2555893, 327680, 5, -2555894, 327680, 5, -2555895, 327680, 5, -2555896, 327680, 5, -2555897, 327680, 5, -2555898, 327680, 5, -2555899, 327680, 5, -2555900, 327680, 5, -2555901, 458752, 4, -2490369, 196608, 4, -2162688, 1, 0, -2162687, 65537, 0, -2097152, 1, 1, -2097151, 65537, 1, -2490353, 393216, 2, -2097150, 131072, 2, -2228224, 131072, 2, -2555905, 196608, 4, -2621441, 196608, 4, -2686977, 196608, 4, -2752513, 196608, 4, -2818049, 196608, 4, -2883585, 196608, 4, -2949121, 196608, 4, -3014657, 196608, 4, -2621437, 393216, 4, -2686973, 393216, 4, -2752509, 393216, 4, -2818045, 393216, 4, -2883581, 393216, 4, -2949117, 393216, 4, -3014653, 393216, 4, -3080189, 393216, 4, -3145725, 524288, 4, -3145724, 262144, 5, -3145723, 262144, 5, -3145722, 262144, 5, -3145721, 262144, 5, -3145720, 262144, 5, -3145719, 262144, 5, -3145718, 262144, 5, -3145717, 262144, 5, -3145716, 262144, 5, -3145715, 262144, 5, -3145714, 262144, 5, -3145713, 262144, 5, -3145712, 196608, 5, -3080193, 196608, 4, -3145729, 196608, 4, -3211265, 196608, 4, -3276801, 196608, 4, -3342337, 196608, 4, -3407873, 196608, 4, -3473409, 196608, 4, -3538945, 196608, 4, -3604481, 196608, 4, -3211248, 393216, 4, -3276784, 393216, 4, -3342320, 393216, 4, -3407856, 393216, 4, -3473392, 393216, 4, -3538928, 393216, 4, -3604464, 393216, 4, -3670000, 393216, 4, -3735536, 393216, 4, -3801072, 393216, 4, -2359285, 393216, 1342177283, -2359292, 393216, 1342177283, -2228220, 458752, 1342177283, -2293756, 524288, 1342177283, -2293749, 524288, 1342177283, -2228213, 393216, 1610612739, -2490361, 131073, 0, -2490360, 196609, 0, -2424825, 131073, 1, -2424824, 196609, 1, -2162681, 1, 2, -2162680, 65537, 2, -2097145, 1, 3, -2097144, 65537, 3, -3670017, 0, 5, -3735552, 327680, 5, -3735551, 327680, 5, -3735550, 327680, 5, -3735549, 327680, 5, -3735548, 327680, 5, -3735547, 327680, 5, -3735546, 327680, 5, -3735545, 327680, 5, -3735544, 327680, 5, -3735543, 327680, 5, -3735542, 327680, 5, -3735541, 327680, 5, -3735540, 327680, 4, -3801076, 196608, 4, -3538940, 393216, 1342177283, -3342332, 458752, 1342177283, -3473404, 524288, 1342177283, -3407868, 524288, 1342177283, -3473401, 131072, 7, -3473400, 393216, 7, -3473399, 262144, 7, -3407863, 327680, 7, -3407864, 458752, 7, -3407865, 196608, 7, -3538932, 393216, 1342177283, -3342324, 458752, 1342177283, -3473396, 524288, 1342177283, -3407860, 524288, 1342177283, -3670016, 1, 0, -3670015, 65537, 0, -3604480, 1, 1, -3604479, 65537, 1, -3211250, 65536, 2, -3211249, 65536, 2, -3276785, 65536, 2, -3670009, 131072, 2, -3670007, 131072, 2, -3670008, 131072, 2, -3211257, 262144, 2, -3211256, 262144, 2, -3211255, 262144, 2, -3866612, 196608, 4, -3932148, 196608, 4, -3997684, 196608, 4, -4063220, 196608, 4, -4128756, 196608, 4, -4194292, 196608, 4, -4259828, 196608, 4, -3866608, 393216, 4, -3932144, 393216, 4, -3997680, 393216, 4, -4063216, 393216, 4, -4128752, 393216, 4, -4194288, 393216, 4, -4259824, 393216, 4, -4325364, 196608, 4, -4325360, 524288, 4, -4390900, 196608, 4, -4456436, 196608, 4, -4521972, 196608, 4, -4587508, 0, 5, -4587507, 327680, 5, -4587506, 327680, 5, -4587505, 327680, 5, -4587504, 327680, 5, -4325359, 262144, 5, -4325358, 262144, 5, -4325357, 262144, 5, -4325356, 262144, 5, -4325355, 262144, 5, -4325354, 262144, 5, -4325353, 262144, 5, -4325352, 262144, 5, -4587503, 327680, 5, -4587502, 327680, 5, -4587501, 327680, 5, -4587500, 327680, 5, -4587499, 327680, 5, -4587498, 327680, 5, -4587497, 327680, 5, -4587496, 327680, 5, -4587495, 327680, 4, -4325351, 262144, 4, -4521956, 131072, 7, -4521955, 393216, 7, -4456418, 327680, 7, -4521954, 262144, 7, -4456419, 458752, 7, -4456420, 196608, 7, -4653031, 196608, 4, -4718567, 0, 5, -4718566, 327680, 5, -4718565, 327680, 5, -4718564, 327680, 5, -4718563, 327680, 5, -4718562, 327680, 5, -4718561, 327680, 5, -4718560, 327680, 5, -4718559, 65536, 5, -4653023, 393216, 4, -4587487, 458752, 4, -4259815, 131072, 5, -4259814, 262144, 5, -4259813, 262144, 5, -4259812, 262144, 5, -4259811, 262144, 5, -4259810, 262144, 5, -4259809, 262144, 5, -4259808, 262144, 5, -4259807, 196608, 5, -4325343, 524288, 4, -4325342, 262144, 5, -4325341, 262144, 5, -4325340, 262144, 5, -4325339, 262144, 5, -4325338, 262144, 5, -4325337, 262144, 5, -4325336, 262144, 5, -4325335, 262144, 5, -4587486, 327680, 5, -4587485, 327680, 5, -4587484, 327680, 5, -4587483, 327680, 5, -4587482, 327680, 5, -4587481, 327680, 5, -4587480, 327680, 5, -4587479, 327680, 5, -4587478, 327680, 4, -4325334, 262144, 4, -4653030, 393216, 2, -4325350, 327680, 2, -4653024, 262144, 2, -4325344, 196608, 2, -4653014, 196608, 4, -4259798, 196608, 4, -4521936, 131072, 7, -4587475, 393216, 1342177283, -4521939, 524288, 1342177283, -4456403, 524288, 1342177283, -4390867, 458752, 1342177283, -4456400, 196608, 7, -4521935, 393216, 7, -4521934, 262144, 7, -4456399, 458752, 7, -4456398, 327680, 7, -4587467, 393216, 1342177283, -4390859, 458752, 1342177283, -4521931, 524288, 1342177283, -4456395, 524288, 1342177283, -4718550, 196608, 4, -4784086, 0, 5, -4784085, 327680, 5, -4784084, 327680, 5, -4784083, 327680, 5, -4784082, 327680, 5, -4784081, 327680, 5, -4784080, 327680, 5, -4784079, 327680, 5, -4784078, 327680, 5, -4784077, 327680, 5, -4784076, 327680, 5, -4784075, 327680, 5, -4784074, 327680, 5, -4194262, 131072, 5, -4194261, 262144, 5, -4194260, 262144, 5, -4194259, 262144, 5, -4194258, 262144, 5, -4194257, 262144, 5, -4194256, 262144, 5, -4194255, 262144, 5, -4194254, 262144, 5, -4194253, 262144, 5, -4194252, 262144, 5, -4194251, 262144, 5, -4194250, 262144, 4, -4194246, 393216, 4, -4259782, 393216, 4, -4325318, 393216, 4, -4390854, 393216, 4, -4456390, 393216, 4, -4521926, 393216, 4, -4587462, 393216, 4, -4652998, 393216, 4, -4718534, 393216, 4, -4784070, 65536, 5, -4784073, 327680, 5, -4784072, 327680, 5, -4784071, 327680, 5, -4259792, 196608, 2, -4259790, 196608, 2, -4718544, 327680, 2, -4718542, 327680, 2, -4718543, 327680, 2, -4259791, 196608, 2, -4718536, 131072, 2, -4718535, 131072, 2, -4652999, 131072, 2, -4128710, 393216, 4, -4063174, 393216, 4, -3997638, 393216, 4, -3932102, 393216, 4, -3866566, 393216, 4, -3801030, 393216, 4, -3735494, 393216, 4, -3669958, 393216, 4, -4128714, 196608, 4, -4063178, 196608, 4, -3997642, 196608, 4, -3932106, 196608, 4, -3866570, 196608, 4, -3801034, 196608, 4, -3735498, 196608, 4, -3669962, 196608, 4, -3604426, 327680, 4, -3604422, 458752, 4, -3604427, 327680, 5, -3604428, 327680, 5, -3604421, 327680, 5, -3604420, 327680, 5, -3604429, 0, 5, -3604419, 65536, 5, -3407818, 393216, 3, -3407814, 458752, 3, -3407817, 524288, 3, -3407816, 524288, 3, -3407815, 524288, 3, -3538893, 196608, 4, -3473357, 196608, 4, -3407821, 196608, 4, -3342285, 196608, 4, -3276749, 196608, 4, -3538883, 393216, 4, -3473347, 393216, 4, -3407811, 458752, 4, -3145667, 524288, 4, -3080131, 196608, 5, -3080132, 262144, 5, -3080133, 262144, 5, -3080134, 262144, 5, -3080135, 262144, 5, -3080136, 262144, 5, -3080137, 262144, 5, -3080138, 262144, 5, -3080139, 262144, 5, -3080140, 262144, 5, -3080141, 131072, 5, -3211213, 196608, 4, -3145677, 196608, 4, -3145666, 262144, 5, -3145665, 262144, 5, -3145664, 262144, 5, -3145663, 262144, 5, -3145662, 262144, 5, -3145661, 262144, 5, -3145660, 262144, 5, -3145659, 262144, 5, -3407810, 327680, 5, -3407809, 327680, 5, -3407808, 327680, 5, -3407807, 327680, 5, -3407806, 327680, 5, -3407805, 327680, 5, -3407804, 327680, 5, -3407803, 327680, 5, -3407802, 327680, 4, -3145658, 262144, 4, -3080122, 131072, 5, -3473338, 196608, 4, -3538874, 0, 5, -3342263, 131072, 7, -3342262, 393216, 7, -3276726, 458752, 7, -3276725, 327680, 7, -3342261, 262144, 7, -3276727, 196608, 7, -3538873, 327680, 5, -3538872, 327680, 5, -3538871, 327680, 5, -3538870, 327680, 5, -3538869, 327680, 5, -3538868, 327680, 5, -3538867, 327680, 5, -3538866, 65536, 5, -3080121, 262144, 5, -3080120, 262144, 4, -3080116, 524288, 4, -3080115, 262144, 5, -3080114, 196608, 5, -3145650, 393216, 4, -3211186, 393216, 4, -3276722, 393216, 4, -3342258, 393216, 4, -3407794, 393216, 4, -3473330, 393216, 4, -3473337, 262144, 2, -3473331, 196608, 2, -3145651, 327680, 2, -3145657, 65536, 2, -3014584, 196608, 4, -2949048, 196608, 4, -2883512, 196608, 4, -2817976, 196608, 4, -2752440, 196608, 4, -2686904, 196608, 4, -2621368, 196608, 4, -2555832, 196608, 4, -3014580, 393216, 4, -2949044, 393216, 4, -2883508, 393216, 4, -2817972, 393216, 4, -2752436, 393216, 4, -2686900, 393216, 4, -2621364, 393216, 4, -2555828, 393216, 4, -2490296, 327680, 4, -2490292, 458752, 4, -2490297, 327680, 5, -2490291, 327680, 5, -2490298, 0, 5, -2424762, 196608, 4, -2359226, 196608, 4, -2293690, 196608, 4, -2228154, 196608, 4, -2162618, 196608, 4, -2097082, 196608, 4, -2490290, 327680, 5, -2490289, 327680, 5, -2490288, 327680, 5, -2490287, 327680, 5, -2490286, 327680, 5, -2490285, 327680, 5, -2490284, 327680, 5, -2490283, 327680, 5, -2490282, 327680, 5, -2293682, 393216, 1342177283, -2293676, 393216, 1342177283, -2228146, 524288, 1342177283, -2228140, 524288, 1342177283, -2162610, 393216, 1610612739, -2162604, 393216, 1610612739, -2031546, 196608, 4, -1966010, 131072, 5, -1966009, 262144, 5, -1966008, 262144, 5, -1966007, 262144, 5, -1966006, 262144, 5, -1966005, 262144, 5, -1966004, 262144, 5, -1966003, 262144, 5, -1966002, 262144, 5, -1966001, 262144, 5, -1966000, 262144, 5, -1965999, 262144, 5, -1965998, 262144, 5, -1965997, 262144, 5, -1965996, 262144, 5, -1965995, 262144, 4, -2490281, 327680, 5, -2490280, 327680, 5, -2490279, 65536, 5, -2424743, 393216, 4, -2359207, 393216, 4, -2293671, 393216, 4, -2228135, 393216, 4, -2162599, 393216, 4, -2097063, 393216, 4, -2031527, 393216, 4, -1965991, 393216, 4, -2097081, 131073, 0, -2097080, 196609, 0, -2031545, 131073, 1, -2031544, 196609, 1, -2424761, 1, 0, -2424760, 65537, 0, -2359224, 65537, 1, -2359225, 1, 1, -2293689, 393216, 2, -2228153, 393216, 2, -2162617, 393216, 2, -1900459, 196608, 4, -1834923, 196608, 4, -1769387, 196608, 4, -1703851, 196608, 4, -1638315, 196608, 4, -1572779, 196608, 4, -1507243, 196608, 4, -1441707, 196608, 4, -1900455, 393216, 4, -1834919, 393216, 4, -1769383, 393216, 4, -1703847, 393216, 4, -1638311, 393216, 4, -1572775, 393216, 4, -1507239, 393216, 4, -1441703, 458752, 4, -1376171, 196608, 4, -1310635, 196608, 4, -1245099, 196608, 4, -1179563, 131072, 5, -1179562, 262144, 5, -1179561, 262144, 5, -1179560, 262144, 5, -1179559, 262144, 5, -1179558, 262144, 5, -1179557, 262144, 5, -1179556, 262144, 5, -1179555, 262144, 5, -1179554, 262144, 5, -1179553, 262144, 5, -1179552, 262144, 5, -1179551, 262144, 5, -1441702, 327680, 5, -1441701, 327680, 5, -1441700, 327680, 5, -1441699, 327680, 5, -1441698, 327680, 5, -1441697, 327680, 5, -1441696, 327680, 5, -1441695, 327680, 5, -2424745, 1, 2, -2424744, 65537, 2, -2359208, 65537, 3, -2359209, 1, 3, -2424751, 327680, 2, -2031535, 327680, 2, -2031543, 262144, 2, -2031542, 262144, 2, -2031541, 262144, 2, -1441694, 327680, 4, -1179550, 262144, 4, -1507230, 196608, 4, -1114014, 196608, 4, -1376155, 393216, 1342177283, -1245083, 458752, 1342177283, -1245079, 458752, 1342177283, -1376151, 393216, 1342177283, -1310619, 524288, 1342177283, -1310615, 524288, 1342177283, -1572766, 0, 5, -1572765, 327680, 5, -1572764, 327680, 5, -1572763, 327680, 5, -1572762, 327680, 5, -1572761, 327680, 5, -1572760, 327680, 5, -1572759, 327680, 5, -1572758, 327680, 5, -1048478, 131072, 5, -1048477, 262144, 5, -1048476, 262144, 5, -1048475, 262144, 5, -1048474, 262144, 5, -1048473, 262144, 5, -1048472, 262144, 5, -1048471, 262144, 5, -1048470, 262144, 5, -1376147, 393216, 1342177283, -1245075, 458752, 1342177283, -1310611, 524288, 1342177283, -1048469, 262144, 5, -1048468, 262144, 5, -1048467, 262144, 5, -1048466, 262144, 5, -1048465, 262144, 5, -1048464, 262144, 5, -1572757, 327680, 5, -1572756, 327680, 5, -1572755, 327680, 5, -1572754, 327680, 5, -1572753, 327680, 5, -1572752, 327680, 5, -1572751, 327680, 5, -1048463, 262144, 5, -1048462, 196608, 5, -1113998, 393216, 4, -1179534, 393216, 4, -1245070, 393216, 4, -1310606, 393216, 4, -1376142, 393216, 4, -1441678, 393216, 4, -1507214, 393216, 4, -1572750, 65536, 5, -1179536, 1, 0, -1113999, 65537, 1, -1179535, 65537, 0, -1114000, 1, 1, -1114009, 327680, 2, -1114005, 393216, 2, -1507225, 196608, 2, -1507221, 65536, 2)
+layer_1/name = "Floor"
+layer_1/z_index = -2
+layer_1/tile_data = PackedInt32Array(196606, 196608, 0, 131071, 196608, 0, 0, 196608, 0, -65535, 196608, 0, -131070, 196608, 0, -196605, 196608, 0, -262140, 196608, 0, 2, 196608, 0, 65539, 196608, 0, 131076, 196608, 0, 131074, 196608, 0, 65537, 196608, 0, 131072, 196608, 0, 65534, 196608, 0, -1, 196608, 0, -65538, 196608, 0, -131072, 196608, 0, -131073, 196608, 0, -196610, 196608, 0, -262144, 196608, 0, -196607, 196608, 0, -65533, 196608, 0, 4, 196608, 0, -131068, 196608, 0, -262142, 196608, 0, -327679, 196608, 0, 131075, 262144, 0, 65540, 262144, 0, 65538, 262144, 0, 3, 262144, 0, -65532, 262144, 0, -131069, 262144, 0, -196604, 262144, 0, -262141, 262144, 0, -196606, 262144, 0, -262143, 262144, 0, -131071, 262144, 0, -65534, 262144, 0, 1, 262144, 0, 131073, 262144, 0, 65536, 262144, 0, 196607, 262144, 0, 131070, 262144, 0, 65535, 262144, 0, -65536, 262144, 0, -2, 262144, 0, -65537, 262144, 0, -131074, 262144, 0, -196609, 262144, 0, -196608, 262144, 0, -327680, 262144, 0, -327678, 262144, 0, -393216, 196608, 0, -393214, 196608, 0, -458751, 196608, 0, -524288, 196608, 0, -524286, 196608, 0, -589823, 196608, 0, -655360, 196608, 0, -655358, 196608, 0, -720895, 196608, 0, -786432, 196608, 0, -786430, 196608, 0, -851967, 196608, 0, -917504, 196608, 0, -917502, 196608, 0, -983039, 196608, 0, -1048574, 196608, 0, -1048576, 196608, 0, -1114111, 196608, 0, -1179646, 196608, 0, -1179648, 196608, 0, -1245183, 196608, 0, -1310718, 196608, 0, -1310720, 196608, 0, -1376255, 196608, 0, -1376253, 196608, 0, -1310716, 196608, 0, -1245179, 196608, 0, -1179642, 196608, 0, -1114105, 196608, 0, -1048568, 196608, 0, -983031, 196608, 0, -1245181, 196608, 0, -1179644, 196608, 0, -1114107, 196608, 0, -1048570, 196608, 0, -983033, 196608, 0, -1114109, 196608, 0, -1048572, 196608, 0, -983035, 196608, 0, -983037, 196608, 0, -1376251, 196608, 0, -1310714, 196608, 0, -1245177, 196608, 0, -1179640, 196608, 0, -1114103, 196608, 0, -1048566, 196608, 0, -983029, 196608, 0, -1376249, 196608, 0, -1310712, 196608, 0, -1245175, 196608, 0, -1179638, 196608, 0, -1114101, 196608, 0, -1048564, 196608, 0, -983027, 196608, 0, -1048562, 196608, 0, -983025, 196608, 0, -1114099, 196608, 0, -1179636, 196608, 0, -1245173, 196608, 0, -1310710, 196608, 0, -1376247, 196608, 0, -1376245, 196608, 0, -1310708, 196608, 0, -1245171, 196608, 0, -1179634, 196608, 0, -1114097, 196608, 0, -1245169, 196608, 0, -1310706, 196608, 0, -1376243, 196608, 0, -1441778, 196608, 0, -1376241, 196608, 0, -393215, 262144, 0, -458752, 262144, 0, -458750, 262144, 0, -524287, 262144, 0, -589824, 262144, 0, -655359, 262144, 0, -589822, 262144, 0, -720894, 262144, 0, -720896, 262144, 0, -786431, 262144, 0, -851968, 262144, 0, -917503, 262144, 0, -851966, 262144, 0, -983040, 262144, 0, -1048575, 262144, 0, -983038, 262144, 0, -1114110, 262144, 0, -1179647, 262144, 0, -1114112, 262144, 0, -1245184, 262144, 0, -1245182, 262144, 0, -1310719, 262144, 0, -1376256, 262144, 0, -1376254, 262144, 0, -1310717, 262144, 0, -1245180, 262144, 0, -1179643, 262144, 0, -1114106, 262144, 0, -1048569, 262144, 0, -983032, 262144, 0, -983034, 262144, 0, -1048571, 262144, 0, -1114108, 262144, 0, -1179645, 262144, 0, -1048573, 262144, 0, -983036, 262144, 0, -1376252, 262144, 0, -1310715, 262144, 0, -1245178, 262144, 0, -1179641, 262144, 0, -1114104, 262144, 0, -1048567, 262144, 0, -983030, 262144, 0, -983028, 262144, 0, -1048565, 262144, 0, -1114102, 262144, 0, -1179639, 262144, 0, -1245176, 262144, 0, -1310713, 262144, 0, -1376250, 262144, 0, -1376248, 262144, 0, -1310711, 262144, 0, -1245174, 262144, 0, -1179637, 262144, 0, -1114100, 262144, 0, -1048563, 262144, 0, -983026, 262144, 0, -1048561, 262144, 0, -1114098, 262144, 0, -1179635, 262144, 0, -1245172, 262144, 0, -1310709, 262144, 0, -1376246, 262144, 0, -1376244, 262144, 0, -1310707, 262144, 0, -1245170, 262144, 0, -1179633, 262144, 0, -1310705, 262144, 0, -1376242, 262144, 0, -1441779, 262144, 0, -1441777, 262144, 0, -1507315, 196608, 0, -1507313, 196608, 0, -1572850, 196608, 0, -1638387, 196608, 0, -1638385, 196608, 0, -1703922, 196608, 0, -1769459, 196608, 0, -1769457, 196608, 0, -1834994, 196608, 0, -1900531, 196608, 0, -1900529, 196608, 0, -1966066, 196608, 0, -2031603, 196608, 0, -2031601, 196608, 0, -2097138, 196608, 0, -2162675, 196608, 0, -2162673, 196608, 0, -2228210, 196608, 0, -2293747, 196608, 0, -2293745, 196608, 0, -2359282, 196608, 0, -2424819, 196608, 0, -2424817, 196608, 0, -2490354, 196608, 0, -2097140, 196608, 0, -2162677, 196608, 0, -2097142, 196608, 0, -2162679, 196608, 0, -2097144, 196608, 0, -2228214, 196608, 0, -2293749, 196608, 0, -2359284, 196608, 0, -2490356, 196608, 0, -2424821, 196608, 0, -2359286, 196608, 0, -2293751, 196608, 0, -2228216, 196608, 0, -2162681, 196608, 0, -2097146, 196608, 0, -2097148, 196608, 0, -2162683, 196608, 0, -2228218, 196608, 0, -2293753, 196608, 0, -2359288, 196608, 0, -2424823, 196608, 0, -2490358, 196608, 0, -2490360, 196608, 0, -2424825, 196608, 0, -2359290, 196608, 0, -2293755, 196608, 0, -2228220, 196608, 0, -2162685, 196608, 0, -2097150, 196608, 0, -2097152, 196608, 0, -2162687, 196608, 0, -2228222, 196608, 0, -2293757, 196608, 0, -2359292, 196608, 0, -2424827, 196608, 0, -2490362, 196608, 0, -2490364, 196608, 0, -2424829, 196608, 0, -2359294, 196608, 0, -2293759, 196608, 0, -2228224, 196608, 0, -2359296, 196608, 0, -2424831, 196608, 0, -2490366, 196608, 0, -2555903, 196608, 0, -2490368, 196608, 0, -1507314, 262144, 0, -1572851, 262144, 0, -1572849, 262144, 0, -1638386, 262144, 0, -1703921, 262144, 0, -1769458, 262144, 0, -1703923, 262144, 0, -1834995, 262144, 0, -1900530, 262144, 0, -1834993, 262144, 0, -1966065, 262144, 0, -2031602, 262144, 0, -1966067, 262144, 0, -2097139, 262144, 0, -2162674, 262144, 0, -2097137, 262144, 0, -2228211, 262144, 0, -2293746, 262144, 0, -2228209, 262144, 0, -2359281, 262144, 0, -2424818, 262144, 0, -2359283, 262144, 0, -2490355, 262144, 0, -2490353, 262144, 0, -2424820, 262144, 0, -2490357, 262144, 0, -2293748, 262144, 0, -2359285, 262144, 0, -2424822, 262144, 0, -2490359, 262144, 0, -2162676, 262144, 0, -2228213, 262144, 0, -2293750, 262144, 0, -2359287, 262144, 0, -2424824, 262144, 0, -2490361, 262144, 0, -2097141, 262144, 0, -2162678, 262144, 0, -2228215, 262144, 0, -2293752, 262144, 0, -2359289, 262144, 0, -2424826, 262144, 0, -2490363, 262144, 0, -2490365, 262144, 0, -2424828, 262144, 0, -2359291, 262144, 0, -2293754, 262144, 0, -2228217, 262144, 0, -2162680, 262144, 0, -2097143, 262144, 0, -2097145, 262144, 0, -2162682, 262144, 0, -2228219, 262144, 0, -2293756, 262144, 0, -2359293, 262144, 0, -2424830, 262144, 0, -2490367, 262144, 0, -2555904, 262144, 0, -2555902, 262144, 0, -2424832, 262144, 0, -2359295, 262144, 0, -2293758, 262144, 0, -2228221, 262144, 0, -2162684, 262144, 0, -2097147, 262144, 0, -2097149, 262144, 0, -2162686, 262144, 0, -2228223, 262144, 0, -2293760, 262144, 0, -2162688, 262144, 0, -2097151, 262144, 0, -2228212, 196608, 0, -2621440, 196608, 0, -2621438, 196608, 0, -2686975, 196608, 0, -2752512, 196608, 0, -2752510, 196608, 0, -2818047, 196608, 0, -2883584, 196608, 0, -2883582, 196608, 0, -2949119, 196608, 0, -3014656, 196608, 0, -3014654, 196608, 0, -3080191, 196608, 0, -3145728, 196608, 0, -3145726, 196608, 0, -3211263, 196608, 0, -3276800, 196608, 0, -3276798, 196608, 0, -3342335, 196608, 0, -3407872, 196608, 0, -3407870, 196608, 0, -3473407, 196608, 0, -3538944, 196608, 0, -3538942, 196608, 0, -3604479, 196608, 0, -3670016, 196608, 0, -3670014, 196608, 0, -3211261, 196608, 0, -3342333, 196608, 0, -3276796, 196608, 0, -3211259, 196608, 0, -3473405, 196608, 0, -3407868, 196608, 0, -3342331, 196608, 0, -3276794, 196608, 0, -3211257, 196608, 0, -3604477, 196608, 0, -3538940, 196608, 0, -3473403, 196608, 0, -3407866, 196608, 0, -3342329, 196608, 0, -3276792, 196608, 0, -3211255, 196608, 0, -3211253, 196608, 0, -3276790, 196608, 0, -3342327, 196608, 0, -3407864, 196608, 0, -3473401, 196608, 0, -3538938, 196608, 0, -3604475, 196608, 0, -3670012, 196608, 0, -3670010, 196608, 0, -3604473, 196608, 0, -3538936, 196608, 0, -3473399, 196608, 0, -3407862, 196608, 0, -3342325, 196608, 0, -3276788, 196608, 0, -3211251, 196608, 0, -3211249, 196608, 0, -3276786, 196608, 0, -3342323, 196608, 0, -3407860, 196608, 0, -3473397, 196608, 0, -3538934, 196608, 0, -3604471, 196608, 0, -3670008, 196608, 0, -3670006, 196608, 0, -3604469, 196608, 0, -3538932, 196608, 0, -3473395, 196608, 0, -3407858, 196608, 0, -3342321, 196608, 0, -3473393, 196608, 0, -3538930, 196608, 0, -3604467, 196608, 0, -3670004, 196608, 0, -3735539, 196608, 0, -3670002, 196608, 0, -3604465, 196608, 0, -3735537, 196608, 0, -3801074, 196608, 0, -2621439, 262144, 0, -2686974, 262144, 0, -2752511, 262144, 0, -2686976, 262144, 0, -2818048, 262144, 0, -2883583, 262144, 0, -2818046, 262144, 0, -2949118, 262144, 0, -3014655, 262144, 0, -2949120, 262144, 0, -3080192, 262144, 0, -3145727, 262144, 0, -3080190, 262144, 0, -3211262, 262144, 0, -3276799, 262144, 0, -3211264, 262144, 0, -3342336, 262144, 0, -3407871, 262144, 0, -3342334, 262144, 0, -3276797, 262144, 0, -3211260, 262144, 0, -3473408, 262144, 0, -3604480, 262144, 0, -3670015, 262144, 0, -3604478, 262144, 0, -3538943, 262144, 0, -3473406, 262144, 0, -3407869, 262144, 0, -3342332, 262144, 0, -3276795, 262144, 0, -3211258, 262144, 0, -3211256, 262144, 0, -3276793, 262144, 0, -3342330, 262144, 0, -3407867, 262144, 0, -3473404, 262144, 0, -3538941, 262144, 0, -3670013, 262144, 0, -3604476, 262144, 0, -3538939, 262144, 0, -3473402, 262144, 0, -3407865, 262144, 0, -3342328, 262144, 0, -3276791, 262144, 0, -3211254, 262144, 0, -3211252, 262144, 0, -3276789, 262144, 0, -3342326, 262144, 0, -3407863, 262144, 0, -3473400, 262144, 0, -3538937, 262144, 0, -3604474, 262144, 0, -3670011, 262144, 0, -3670009, 262144, 0, -3604472, 262144, 0, -3538935, 262144, 0, -3473398, 262144, 0, -3407861, 262144, 0, -3342324, 262144, 0, -3276787, 262144, 0, -3211250, 262144, 0, -3276785, 262144, 0, -3342322, 262144, 0, -3407859, 262144, 0, -3473396, 262144, 0, -3538933, 262144, 0, -3604470, 262144, 0, -3670007, 262144, 0, -3670005, 262144, 0, -3604468, 262144, 0, -3538931, 262144, 0, -3473394, 262144, 0, -3407857, 262144, 0, -3538929, 262144, 0, -3604466, 262144, 0, -3670003, 262144, 0, -3735538, 262144, 0, -3670001, 262144, 0, -3801073, 262144, 0, -3801075, 262144, 0, -3866611, 196608, 0, -3932146, 196608, 0, -3866609, 196608, 0, -3997683, 196608, 0, -4063218, 196608, 0, -3997681, 196608, 0, -4128755, 196608, 0, -4194290, 196608, 0, -4128753, 196608, 0, -4259827, 196608, 0, -4325362, 196608, 0, -4259825, 196608, 0, -4325361, 262144, 0, -4325363, 262144, 0, -4259826, 262144, 0, -4194291, 262144, 0, -4194289, 262144, 0, -4128754, 262144, 0, -4063219, 262144, 0, -4063217, 262144, 0, -3997682, 262144, 0, -3932147, 262144, 0, -3932145, 262144, 0, -3866610, 262144, 0, -4390899, 196608, 0, -4456434, 196608, 0, -4390897, 196608, 0, -4521971, 196608, 0, -4521969, 196608, 0, -4456432, 196608, 0, -4390895, 196608, 0, -4521967, 196608, 0, -4456430, 196608, 0, -4390893, 196608, 0, -4521965, 196608, 0, -4456428, 196608, 0, -4390891, 196608, 0, -4521963, 196608, 0, -4456426, 196608, 0, -4390889, 196608, 0, -4521961, 196608, 0, -4456424, 196608, 0, -4390887, 196608, 0, -4521959, 196608, 0, -4456422, 196608, 0, -4390885, 196608, 0, -4325348, 196608, 0, -4325350, 196608, 0, -4587494, 196608, 0, -4521957, 196608, 0, -4456420, 196608, 0, -4390883, 196608, 0, -4325346, 196608, 0, -4325344, 196608, 0, -4390881, 196608, 0, -4456418, 196608, 0, -4521955, 196608, 0, -4587492, 196608, 0, -4653029, 196608, 0, -4653027, 196608, 0, -4587490, 196608, 0, -4521953, 196608, 0, -4456416, 196608, 0, -4390879, 196608, 0, -4390877, 196608, 0, -4456414, 196608, 0, -4521951, 196608, 0, -4587488, 196608, 0, -4653025, 196608, 0, -4521949, 196608, 0, -4456412, 196608, 0, -4390875, 196608, 0, -4390873, 196608, 0, -4456410, 196608, 0, -4521947, 196608, 0, -4521945, 196608, 0, -4456408, 196608, 0, -4390871, 196608, 0, -4456406, 196608, 0, -4521943, 196608, 0, -4390898, 262144, 0, -4456435, 262144, 0, -4521970, 262144, 0, -4456433, 262144, 0, -4390896, 262144, 0, -4390894, 262144, 0, -4456431, 262144, 0, -4521968, 262144, 0, -4521966, 262144, 0, -4456429, 262144, 0, -4390892, 262144, 0, -4390890, 262144, 0, -4456427, 262144, 0, -4521964, 262144, 0, -4521962, 262144, 0, -4456425, 262144, 0, -4390888, 262144, 0, -4521960, 262144, 0, -4456423, 262144, 0, -4390886, 262144, 0, -4325349, 262144, 0, -4325347, 262144, 0, -4390884, 262144, 0, -4456421, 262144, 0, -4521958, 262144, 0, -4653030, 262144, 0, -4587493, 262144, 0, -4521956, 262144, 0, -4456419, 262144, 0, -4390882, 262144, 0, -4325345, 262144, 0, -4390880, 262144, 0, -4456417, 262144, 0, -4521954, 262144, 0, -4587491, 262144, 0, -4653028, 262144, 0, -4653026, 262144, 0, -4587489, 262144, 0, -4521952, 262144, 0, -4456415, 262144, 0, -4390878, 262144, 0, -4653024, 262144, 0, -4521950, 262144, 0, -4456413, 262144, 0, -4390876, 262144, 0, -4521948, 262144, 0, -4456411, 262144, 0, -4390874, 262144, 0, -4521946, 262144, 0, -4456409, 262144, 0, -4390872, 262144, 0, -4521944, 262144, 0, -4456407, 262144, 0, -4390870, 262144, 0, -4521942, 262144, 0, -4521941, 196608, 0, -4456404, 196608, 0, -4390867, 196608, 0, -4325330, 196608, 0, -4259793, 196608, 0, -4259795, 196608, 0, -4325332, 196608, 0, -4390869, 196608, 0, -4259797, 196608, 0, -4653013, 196608, 0, -4587476, 196608, 0, -4521939, 196608, 0, -4456402, 196608, 0, -4390865, 196608, 0, -4325328, 196608, 0, -4259791, 196608, 0, -4259789, 196608, 0, -4325326, 196608, 0, -4390863, 196608, 0, -4456400, 196608, 0, -4521937, 196608, 0, -4587474, 196608, 0, -4653011, 196608, 0, -4718548, 196608, 0, -4718546, 196608, 0, -4653009, 196608, 0, -4587472, 196608, 0, -4521935, 196608, 0, -4456398, 196608, 0, -4390861, 196608, 0, -4325324, 196608, 0, -4259787, 196608, 0, -4259785, 196608, 0, -4325322, 196608, 0, -4390859, 196608, 0, -4456396, 196608, 0, -4521933, 196608, 0, -4587470, 196608, 0, -4653007, 196608, 0, -4718544, 196608, 0, -4718542, 196608, 0, -4653005, 196608, 0, -4587468, 196608, 0, -4521931, 196608, 0, -4456394, 196608, 0, -4390857, 196608, 0, -4325320, 196608, 0, -4259783, 196608, 0, -4390855, 196608, 0, -4456392, 196608, 0, -4521929, 196608, 0, -4587466, 196608, 0, -4653003, 196608, 0, -4718540, 196608, 0, -4718538, 196608, 0, -4653001, 196608, 0, -4587464, 196608, 0, -4521927, 196608, 0, -4652999, 196608, 0, -4718536, 196608, 0, -4194248, 196608, 0, -4128713, 196608, 0, -4128711, 196608, 0, -4063176, 196608, 0, -3997641, 196608, 0, -3997639, 196608, 0, -3932104, 196608, 0, -3866569, 196608, 0, -3866567, 196608, 0, -3801032, 196608, 0, -3735497, 196608, 0, -3735495, 196608, 0, -3669960, 196608, 0, -3604425, 196608, 0, -3604423, 196608, 0, -4456405, 262144, 0, -4390868, 262144, 0, -4325331, 262144, 0, -4259794, 262144, 0, -4259796, 262144, 0, -4325333, 262144, 0, -4587477, 262144, 0, -4521940, 262144, 0, -4456403, 262144, 0, -4390866, 262144, 0, -4325329, 262144, 0, -4259792, 262144, 0, -4259790, 262144, 0, -4325327, 262144, 0, -4390864, 262144, 0, -4456401, 262144, 0, -4521938, 262144, 0, -4587475, 262144, 0, -4653012, 262144, 0, -4718549, 262144, 0, -4718547, 262144, 0, -4653010, 262144, 0, -4587473, 262144, 0, -4521936, 262144, 0, -4456399, 262144, 0, -4390862, 262144, 0, -4325325, 262144, 0, -4259788, 262144, 0, -4259786, 262144, 0, -4325323, 262144, 0, -4390860, 262144, 0, -4456397, 262144, 0, -4521934, 262144, 0, -4587471, 262144, 0, -4653008, 262144, 0, -4718545, 262144, 0, -4718543, 262144, 0, -4653006, 262144, 0, -4587469, 262144, 0, -4521932, 262144, 0, -4456395, 262144, 0, -4390858, 262144, 0, -4325321, 262144, 0, -4259784, 262144, 0, -4194247, 262144, 0, -4194249, 262144, 0, -4325319, 262144, 0, -4390856, 262144, 0, -4456393, 262144, 0, -4521930, 262144, 0, -4587467, 262144, 0, -4653004, 262144, 0, -4718541, 262144, 0, -4718539, 262144, 0, -4653002, 262144, 0, -4587465, 262144, 0, -4521928, 262144, 0, -4456391, 262144, 0, -4587463, 262144, 0, -4653000, 262144, 0, -4718537, 262144, 0, -4718535, 262144, 0, -4128712, 262144, 0, -4063177, 262144, 0, -4063175, 262144, 0, -3997640, 262144, 0, -3932105, 262144, 0, -3932103, 262144, 0, -3866568, 262144, 0, -3801033, 262144, 0, -3801031, 262144, 0, -3735496, 262144, 0, -3669961, 262144, 0, -3669959, 262144, 0, -3604424, 262144, 0, -3538888, 196608, 0, -3473353, 196608, 0, -3407818, 196608, 0, -3342283, 196608, 0, -3276748, 196608, 0, -3538890, 196608, 0, -3473355, 196608, 0, -3407820, 196608, 0, -3538892, 196608, 0, -3538886, 196608, 0, -3473351, 196608, 0, -3407816, 196608, 0, -3342281, 196608, 0, -3276746, 196608, 0, -3211211, 196608, 0, -3145676, 196608, 0, -3145674, 196608, 0, -3211209, 196608, 0, -3276744, 196608, 0, -3342279, 196608, 0, -3407814, 196608, 0, -3473349, 196608, 0, -3538884, 196608, 0, -3407812, 196608, 0, -3342277, 196608, 0, -3276742, 196608, 0, -3211207, 196608, 0, -3145672, 196608, 0, -3145670, 196608, 0, -3211205, 196608, 0, -3276740, 196608, 0, -3342275, 196608, 0, -3145668, 196608, 0, -3211203, 196608, 0, -3276738, 196608, 0, -3342273, 196608, 0, -3211201, 196608, 0, -3276736, 196608, 0, -3342271, 196608, 0, -3211199, 196608, 0, -3276734, 196608, 0, -3342269, 196608, 0, -3211197, 196608, 0, -3276732, 196608, 0, -3342267, 196608, 0, -3211195, 196608, 0, -3538889, 262144, 0, -3538887, 262144, 0, -3473352, 262144, 0, -3407817, 262144, 0, -3342282, 262144, 0, -3276747, 262144, 0, -3211212, 262144, 0, -3342284, 262144, 0, -3407819, 262144, 0, -3473354, 262144, 0, -3538891, 262144, 0, -3473356, 262144, 0, -3538885, 262144, 0, -3473350, 262144, 0, -3407815, 262144, 0, -3342280, 262144, 0, -3276745, 262144, 0, -3211210, 262144, 0, -3145675, 262144, 0, -3145673, 262144, 0, -3211208, 262144, 0, -3276743, 262144, 0, -3342278, 262144, 0, -3407813, 262144, 0, -3473348, 262144, 0, -3342276, 262144, 0, -3276741, 262144, 0, -3211206, 262144, 0, -3145671, 262144, 0, -3145669, 262144, 0, -3211204, 262144, 0, -3276739, 262144, 0, -3342274, 262144, 0, -3211202, 262144, 0, -3276737, 262144, 0, -3342272, 262144, 0, -3211200, 262144, 0, -3276735, 262144, 0, -3342270, 262144, 0, -3211198, 262144, 0, -3276733, 262144, 0, -3342268, 262144, 0, -3211196, 262144, 0, -3276731, 262144, 0, -3276730, 196608, 0, -3211193, 196608, 0, -3342265, 196608, 0, -3145656, 196608, 0, -3211191, 196608, 0, -3276726, 196608, 0, -3342261, 196608, 0, -3407796, 196608, 0, -3473331, 196608, 0, -3473333, 196608, 0, -3407798, 196608, 0, -3342263, 196608, 0, -3276728, 196608, 0, -3407800, 196608, 0, -3473335, 196608, 0, -3473337, 196608, 0, -3145654, 196608, 0, -3211189, 196608, 0, -3276724, 196608, 0, -3342259, 196608, 0, -3211187, 196608, 0, -3145652, 196608, 0, -3080117, 196608, 0, -3014582, 196608, 0, -2949047, 196608, 0, -3080119, 196608, 0, -2949045, 196608, 0, -2883510, 196608, 0, -2817975, 196608, 0, -2686903, 196608, 0, -2752438, 196608, 0, -2817973, 196608, 0, -2686901, 196608, 0, -2621366, 196608, 0, -2555831, 196608, 0, -2555829, 196608, 0, -3342266, 262144, 0, -3407801, 262144, 0, -3473336, 262144, 0, -3211194, 262144, 0, -3276729, 262144, 0, -3342264, 262144, 0, -3407799, 262144, 0, -3473334, 262144, 0, -3473332, 262144, 0, -3407797, 262144, 0, -3342262, 262144, 0, -3276727, 262144, 0, -3211192, 262144, 0, -3145657, 262144, 0, -3145655, 262144, 0, -3211190, 262144, 0, -3276725, 262144, 0, -3342260, 262144, 0, -3407795, 262144, 0, -3276723, 262144, 0, -3211188, 262144, 0, -3145653, 262144, 0, -3080118, 262144, 0, -3014583, 262144, 0, -3145651, 262144, 0, -3014581, 262144, 0, -2949046, 262144, 0, -2883511, 262144, 0, -2883509, 262144, 0, -2817974, 262144, 0, -2752439, 262144, 0, -2621367, 262144, 0, -2686902, 262144, 0, -2752437, 262144, 0, -2621365, 262144, 0, -2555830, 262144, 0, -2490294, 196608, 0, -2424759, 196608, 0, -2424757, 196608, 0, -2359224, 196608, 0, -2293689, 196608, 0, -2424761, 196608, 0, -2359222, 196608, 0, -2293687, 196608, 0, -2228152, 196608, 0, -2162617, 196608, 0, -2424755, 196608, 0, -2359220, 196608, 0, -2293685, 196608, 0, -2228150, 196608, 0, -2162615, 196608, 0, -2097080, 196608, 0, -2031545, 196608, 0, -2031543, 196608, 0, -2097078, 196608, 0, -2162613, 196608, 0, -2228148, 196608, 0, -2293683, 196608, 0, -2359218, 196608, 0, -2424753, 196608, 0, -2424751, 196608, 0, -2359216, 196608, 0, -2293681, 196608, 0, -2228146, 196608, 0, -2162611, 196608, 0, -2097076, 196608, 0, -2031541, 196608, 0, -2031539, 196608, 0, -2097074, 196608, 0, -2162609, 196608, 0, -2228144, 196608, 0, -2293679, 196608, 0, -2359214, 196608, 0, -2424749, 196608, 0, -2424747, 196608, 0, -2359212, 196608, 0, -2293677, 196608, 0, -2228142, 196608, 0, -2162607, 196608, 0, -2097072, 196608, 0, -2031537, 196608, 0, -2031535, 196608, 0, -2097070, 196608, 0, -2162605, 196608, 0, -2228140, 196608, 0, -2293675, 196608, 0, -2359210, 196608, 0, -2424745, 196608, 0, -2359208, 196608, 0, -2293673, 196608, 0, -2228138, 196608, 0, -2162603, 196608, 0, -2097068, 196608, 0, -2031533, 196608, 0, -2031531, 196608, 0, -2097066, 196608, 0, -2162601, 196608, 0, -2228136, 196608, 0, -2097064, 196608, 0, -2031529, 196608, 0, -1965994, 196608, 0, -1965992, 196608, 0, -1900457, 196608, 0, -1834922, 196608, 0, -1834920, 196608, 0, -1769385, 196608, 0, -1703850, 196608, 0, -1703848, 196608, 0, -1638313, 196608, 0, -1572778, 196608, 0, -1572776, 196608, 0, -1507241, 196608, 0, -1441706, 196608, 0, -1441704, 196608, 0, -1376169, 196608, 0, -1310634, 196608, 0, -1376167, 196608, 0, -1310632, 196608, 0, -1245097, 196608, 0, -1245095, 196608, 0, -1310630, 196608, 0, -1376165, 196608, 0, -1245093, 196608, 0, -1310628, 196608, 0, -1376163, 196608, 0, -1245091, 196608, 0, -1310626, 196608, 0, -1376161, 196608, 0, -1245089, 196608, 0, -1310624, 196608, 0, -1376159, 196608, 0, -1245087, 196608, 0, -2490295, 262144, 0, -2490293, 262144, 0, -2424758, 262144, 0, -2424760, 262144, 0, -2359225, 262144, 0, -2359223, 262144, 0, -2293688, 262144, 0, -2228153, 262144, 0, -2097081, 262144, 0, -2162616, 262144, 0, -2228151, 262144, 0, -2293686, 262144, 0, -2359221, 262144, 0, -2424756, 262144, 0, -2424754, 262144, 0, -2359219, 262144, 0, -2293684, 262144, 0, -2228149, 262144, 0, -2162614, 262144, 0, -2097079, 262144, 0, -2031544, 262144, 0, -2031542, 262144, 0, -2097077, 262144, 0, -2162612, 262144, 0, -2228147, 262144, 0, -2293682, 262144, 0, -2359217, 262144, 0, -2424752, 262144, 0, -2424750, 262144, 0, -2359215, 262144, 0, -2293680, 262144, 0, -2228145, 262144, 0, -2162610, 262144, 0, -2097075, 262144, 0, -2031540, 262144, 0, -2031538, 262144, 0, -2097073, 262144, 0, -2162608, 262144, 0, -2228143, 262144, 0, -2293678, 262144, 0, -2359213, 262144, 0, -2424748, 262144, 0, -2424746, 262144, 0, -2359211, 262144, 0, -2293676, 262144, 0, -2228141, 262144, 0, -2162606, 262144, 0, -2097071, 262144, 0, -2031536, 262144, 0, -2031534, 262144, 0, -2097069, 262144, 0, -2162604, 262144, 0, -2228139, 262144, 0, -2293674, 262144, 0, -2359209, 262144, 0, -2424744, 262144, 0, -2293672, 262144, 0, -2228137, 262144, 0, -2162602, 262144, 0, -2097067, 262144, 0, -2031532, 262144, 0, -2031530, 262144, 0, -2097065, 262144, 0, -2162600, 262144, 0, -2031528, 262144, 0, -1965993, 262144, 0, -1900458, 262144, 0, -1900456, 262144, 0, -1834921, 262144, 0, -1769386, 262144, 0, -1769384, 262144, 0, -1703849, 262144, 0, -1638314, 262144, 0, -1638312, 262144, 0, -1572777, 262144, 0, -1507242, 262144, 0, -1507240, 262144, 0, -1441705, 262144, 0, -1376170, 262144, 0, -1376168, 262144, 0, -1310633, 262144, 0, -1245098, 262144, 0, -1245096, 262144, 0, -1310631, 262144, 0, -1376166, 262144, 0, -1245094, 262144, 0, -1310629, 262144, 0, -1376164, 262144, 0, -1245092, 262144, 0, -1310627, 262144, 0, -1376162, 262144, 0, -1245090, 262144, 0, -1310625, 262144, 0, -1376160, 262144, 0, -1245088, 262144, 0, -1310623, 262144, 0, -1310622, 196608, 0, -1245085, 196608, 0, -1376157, 196608, 0, -1114013, 196608, 0, -1179548, 196608, 0, -1245083, 196608, 0, -1310618, 196608, 0, -1376153, 196608, 0, -1441688, 196608, 0, -1507223, 196608, 0, -1507225, 196608, 0, -1441690, 196608, 0, -1376155, 196608, 0, -1310620, 196608, 0, -1441692, 196608, 0, -1507227, 196608, 0, -1507229, 196608, 0, -1114011, 196608, 0, -1179546, 196608, 0, -1245081, 196608, 0, -1310616, 196608, 0, -1376151, 196608, 0, -1441686, 196608, 0, -1507221, 196608, 0, -1507219, 196608, 0, -1441684, 196608, 0, -1376149, 196608, 0, -1310614, 196608, 0, -1245079, 196608, 0, -1179544, 196608, 0, -1114009, 196608, 0, -1114007, 196608, 0, -1179542, 196608, 0, -1245077, 196608, 0, -1310612, 196608, 0, -1376147, 196608, 0, -1441682, 196608, 0, -1507217, 196608, 0, -1507215, 196608, 0, -1441680, 196608, 0, -1376145, 196608, 0, -1310610, 196608, 0, -1245075, 196608, 0, -1179540, 196608, 0, -1114005, 196608, 0, -1114003, 196608, 0, -1179538, 196608, 0, -1245073, 196608, 0, -1310608, 196608, 0, -1376143, 196608, 0, -1245071, 196608, 0, -1179536, 196608, 0, -1114001, 196608, 0, -1113999, 196608, 0, -1376158, 262144, 0, -1245086, 262144, 0, -1310621, 262144, 0, -1441693, 262144, 0, -1507228, 262144, 0, -1376156, 262144, 0, -1441691, 262144, 0, -1507226, 262144, 0, -1179549, 262144, 0, -1245084, 262144, 0, -1310619, 262144, 0, -1376154, 262144, 0, -1441689, 262144, 0, -1507224, 262144, 0, -1114012, 262144, 0, -1179547, 262144, 0, -1245082, 262144, 0, -1310617, 262144, 0, -1376152, 262144, 0, -1441687, 262144, 0, -1507222, 262144, 0, -1114010, 262144, 0, -1179545, 262144, 0, -1245080, 262144, 0, -1310615, 262144, 0, -1376150, 262144, 0, -1441685, 262144, 0, -1507220, 262144, 0, -1507218, 262144, 0, -1441683, 262144, 0, -1376148, 262144, 0, -1310613, 262144, 0, -1245078, 262144, 0, -1179543, 262144, 0, -1114008, 262144, 0, -1114006, 262144, 0, -1179541, 262144, 0, -1245076, 262144, 0, -1310611, 262144, 0, -1376146, 262144, 0, -1441681, 262144, 0, -1507216, 262144, 0, -1441679, 262144, 0, -1376144, 262144, 0, -1310609, 262144, 0, -1245074, 262144, 0, -1179539, 262144, 0, -1114004, 262144, 0, -1114002, 262144, 0, -1179537, 262144, 0, -1245072, 262144, 0, -1310607, 262144, 0, -1179535, 262144, 0, -1114000, 262144, 0)
+layer_2/name = "Elevators"
+layer_2/z_index = -1
+layer_2/tile_data = PackedInt32Array(196609, 262144, 805306371, 196610, 196608, 1342177283, 196608, 131072, 1610612739, -1572753, 131072, 3, -1572752, 262144, 3, -1572751, 196608, 3)
+
+[node name="Player" parent="." instance=ExtResource("3_b3v5w")]
+position = Vector2(48, 80)
+Guns = [SubResource("Resource_omnpi"), SubResource("Resource_mjxxo"), SubResource("Resource_25ml2"), SubResource("Resource_1pi4b")]
+CurrentWeapon = 1
+PlayerStats = SubResource("Resource_a2cug")
+Items = [SubResource("Resource_u5nwl"), SubResource("Resource_b6hl3"), SubResource("Resource_e3m8u")]
+
+[node name="ElevatorArea" parent="." instance=ExtResource("10_ln0mf")]
+position = Vector2(3600, -748)
+NeededToProgress = 15
+CurrentLevel = 3
+
+[node name="NavRegions" type="Node2D" parent="."]
+visible = false
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="NavRegions"]
+navigation_polygon = SubResource("NavigationPolygon_aojw2")
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="BasicEnemy1" parent="Enemies" instance=ExtResource("7_g2n4q")]
+position = Vector2(240, -560)
+rotation = -3.14159
+EnemyStats = SubResource("Resource_hl2du")
+Guns = [SubResource("Resource_pecgo"), SubResource("Resource_cbuvi")]
+
+[node name="BasicEnemy2" parent="Enemies" instance=ExtResource("7_g2n4q")]
+position = Vector2(368, -560)
+rotation = -3.14159
+EnemyStats = SubResource("Resource_j83sn")
+Guns = [SubResource("Resource_03u8s"), SubResource("Resource_r315w")]
+
+[node name="BasicEnemy3" parent="Enemies" instance=ExtResource("7_g2n4q")]
+position = Vector2(272, -1104)
+EnemyStats = SubResource("Resource_6851i")
+Guns = [SubResource("Resource_ye22p"), SubResource("Resource_btn8i")]
+
+[node name="BasicEnemy4" parent="Enemies" instance=ExtResource("7_g2n4q")]
+position = Vector2(272, -1744)
+rotation = -3.14159
+EnemyStats = SubResource("Resource_f0vyo")
+Guns = [SubResource("Resource_xwrru"), SubResource("Resource_sakk0")]
+
+[node name="BasicEnemy5" parent="Enemies" instance=ExtResource("7_g2n4q")]
+position = Vector2(272, -1584)
+rotation = 3.14159
+EnemyStats = SubResource("Resource_qttac")
+Guns = [SubResource("Resource_xayfo"), SubResource("Resource_1qrxs")]
+
+[node name="BasicEnemy6" parent="Enemies" instance=ExtResource("7_g2n4q")]
+position = Vector2(1584, -2256)
+rotation = -3.14159
+EnemyStats = SubResource("Resource_au8vf")
+Guns = [SubResource("Resource_w3d2v"), SubResource("Resource_exg2i")]
+CurrentWeapon = 1
+
+[node name="BasicEnemy7" parent="Enemies" instance=ExtResource("7_g2n4q")]
+position = Vector2(1584, -2096)
+rotation = -3.14159
+EnemyStats = SubResource("Resource_wbbee")
+Guns = [SubResource("Resource_0ocie"), SubResource("Resource_eaqvu")]
+CurrentWeapon = 1
+
+[node name="BasicEnemy8" parent="Enemies" instance=ExtResource("7_g2n4q")]
+position = Vector2(2384, -1072)
+rotation = -1.5708
+EnemyStats = SubResource("Resource_mbbh5")
+Guns = [SubResource("Resource_b14p5"), SubResource("Resource_io7bo")]
+
+[node name="BasicEnemy9" parent="Enemies" instance=ExtResource("7_g2n4q")]
+position = Vector2(2608, -1072)
+rotation = 3.14159
+EnemyStats = SubResource("Resource_nmonl")
+Guns = [SubResource("Resource_v4jc4"), SubResource("Resource_gomuo")]
+CurrentWeapon = 1
+
+[node name="BasicEnemy10" parent="Enemies" instance=ExtResource("7_g2n4q")]
+position = Vector2(3440, -624)
+rotation = -3.14159
+EnemyStats = SubResource("Resource_wvltc")
+Guns = [SubResource("Resource_va0mj"), SubResource("Resource_eyhp2")]
+
+[node name="ArmoredEnemy1" parent="Enemies" instance=ExtResource("3_kftlq")]
+position = Vector2(48, -80)
+rotation = 1.5708
+EnemyStats = SubResource("Resource_kv755")
+Gun = SubResource("Resource_g14jd")
+
+[node name="ArmoredEnemy2" parent="Enemies" instance=ExtResource("3_kftlq")]
+position = Vector2(79.6532, -1105.59)
+EnemyStats = SubResource("Resource_aww8b")
+Gun = SubResource("Resource_2f823")
+
+[node name="ArmoredEnemy3" parent="Enemies" instance=ExtResource("3_kftlq")]
+position = Vector2(1808, -1584)
+rotation = -1.5708
+EnemyStats = SubResource("Resource_4vp27")
+Gun = SubResource("Resource_kuafk")
+
+[node name="ArmoredEnemy4" parent="Enemies" instance=ExtResource("3_kftlq")]
+position = Vector2(2800, -1072)
+rotation = 3.14159
+EnemyStats = SubResource("Resource_tc3p4")
+Gun = SubResource("Resource_u8lph")
+
+[node name="ArmoredEnemy5" parent="Enemies" instance=ExtResource("3_kftlq")]
+position = Vector2(3312, -624)
+rotation = 3.14159
+EnemyStats = SubResource("Resource_fojrv")
+Gun = SubResource("Resource_qxa5b")
+
+[node name="Pickups" type="Node2D" parent="."]
+
+[node name="Health" type="Node2D" parent="Pickups"]
+
+[node name="HealthBox1" parent="Pickups/Health" groups=["health_pickup"] instance=ExtResource("7_o16g2")]
+z_index = -1
+position = Vector2(48, -432)
+pickupTexture = ExtResource("8_acdcx")
+HealthToGive = 50
+
+[node name="HealthBox2" parent="Pickups/Health" groups=["health_pickup"] instance=ExtResource("7_o16g2")]
+z_index = -1
+position = Vector2(48, -1488)
+pickupTexture = ExtResource("8_acdcx")
+HealthToGive = 50
+
+[node name="HealthBox3" parent="Pickups/Health" groups=["health_pickup"] instance=ExtResource("7_o16g2")]
+z_index = -1
+position = Vector2(928, -2128)
+pickupTexture = ExtResource("8_acdcx")
+HealthToGive = 50
+
+[node name="HealthBox4" parent="Pickups/Health" instance=ExtResource("7_o16g2")]
+z_index = -1
+position = Vector2(960, -2128)
+pickupTexture = ExtResource("8_acdcx")
+HealthToGive = 50
+
+[node name="Armor" type="Node2D" parent="Pickups"]
+
+[node name="ArmorBox1" parent="Pickups/Armor" groups=["armor_pickup"] instance=ExtResource("7_o16g2")]
+z_index = -1
+position = Vector2(-48, 80)
+pickupTexture = ExtResource("8_i2xgm")
+ArmorToGive = 25
+
+[node name="ArmorBox2" parent="Pickups/Armor" groups=["armor_pickup"] instance=ExtResource("7_o16g2")]
+z_index = -1
+position = Vector2(144, 80)
+pickupTexture = ExtResource("8_i2xgm")
+ArmorToGive = 25
+
+[node name="ArmorBox3" parent="Pickups/Armor" groups=["armor_pickup"] instance=ExtResource("7_o16g2")]
+z_index = -1
+position = Vector2(928, -2224)
+pickupTexture = ExtResource("8_i2xgm")
+ArmorToGive = 25
+
+[node name="ArmorBox4" parent="Pickups/Armor" groups=["armor_pickup"] instance=ExtResource("7_o16g2")]
+z_index = -1
+position = Vector2(960, -2224)
+pickupTexture = ExtResource("8_i2xgm")
+ArmorToGive = 25
+
+[node name="ArmorBox5" parent="Pickups/Armor" groups=["armor_pickup"] instance=ExtResource("7_o16g2")]
+z_index = -1
+position = Vector2(2448, -1600)
+pickupTexture = ExtResource("8_i2xgm")
+ArmorToGive = 25
+
+[node name="Ammo" type="Node2D" parent="Pickups"]
+
+[node name="RifleBox1" parent="Pickups/Ammo" groups=["rifle_ammo_pickup"] instance=ExtResource("7_o16g2")]
+z_index = -1
+position = Vector2(48, -400)
+pickupTexture = ExtResource("10_015l8")
+AmmoToGive = 30
+
+[node name="RifleBox2" parent="Pickups/Ammo" groups=["rifle_ammo_pickup"] instance=ExtResource("7_o16g2")]
+z_index = -1
+position = Vector2(464, -944)
+pickupTexture = ExtResource("10_015l8")
+AmmoToGive = 30
+
+[node name="RifleBox3" parent="Pickups/Ammo" groups=["rifle_ammo_pickup"] instance=ExtResource("7_o16g2")]
+z_index = -1
+position = Vector2(880, -2192)
+pickupTexture = ExtResource("10_015l8")
+AmmoToGive = 30
+
+[node name="RifleBox4" parent="Pickups/Ammo" groups=["rifle_ammo_pickup"] instance=ExtResource("7_o16g2")]
+z_index = -1
+position = Vector2(1808, -1840)
+pickupTexture = ExtResource("10_015l8")
+AmmoToGive = 30
+
+[node name="RifleBox5" parent="Pickups/Ammo" groups=["rifle_ammo_pickup"] instance=ExtResource("7_o16g2")]
+z_index = -1
+position = Vector2(2992, -624)
+pickupTexture = ExtResource("10_015l8")
+AmmoToGive = 30
+
+[node name="ShotgunBox1" parent="Pickups/Ammo" groups=["shotgun_ammo_pickup"] instance=ExtResource("7_o16g2")]
+z_index = -1
+position = Vector2(880, -2160)
+pickupTexture = ExtResource("12_qdnoj")
+AmmoToGive = 6
+
+[node name="ShotgunBox2" parent="Pickups/Ammo" groups=["shotgun_ammo_pickup"] instance=ExtResource("7_o16g2")]
+z_index = -1
+position = Vector2(1808, -1808)
+pickupTexture = ExtResource("12_qdnoj")
+AmmoToGive = 6
+
+[node name="ShotgunBox3" parent="Pickups/Ammo" groups=["shotgun_ammo_pickup"] instance=ExtResource("7_o16g2")]
+z_index = -1
+position = Vector2(3024, -624)
+pickupTexture = ExtResource("12_qdnoj")
+AmmoToGive = 6
+
+[node name="Item" type="Node2D" parent="Pickups"]
+
+[node name="GRItemBox1" parent="Pickups/Item" groups=["gr_item_pickup"] instance=ExtResource("7_o16g2")]
+z_index = -1
+position = Vector2(1008, -2192)
+pickupTexture = ExtResource("12_ny3hc")
+ItemToGive = 1
+
+[node name="GRItemBox2" parent="Pickups/Item" groups=["gr_item_pickup"] instance=ExtResource("7_o16g2")]
+z_index = -1
+position = Vector2(1008, -2160)
+pickupTexture = ExtResource("12_ny3hc")
+ItemToGive = 1
+
+[node name="GRItemBox3" parent="Pickups/Item" groups=["gr_item_pickup"] instance=ExtResource("7_o16g2")]
+z_index = -1
+position = Vector2(2352, -1648)
+pickupTexture = ExtResource("12_ny3hc")
+ItemToGive = 1
+
+[node name="GRItemBox4" parent="Pickups/Item" groups=["gr_item_pickup"] instance=ExtResource("7_o16g2")]
+z_index = -1
+position = Vector2(2416, -1648)
+pickupTexture = ExtResource("12_ny3hc")
+ItemToGive = 1
+
+[node name="THItemBox1" parent="Pickups/Item" groups=["th_item_pickup"] instance=ExtResource("7_o16g2")]
+z_index = -1
+position = Vector2(2352, -1552)
+pickupTexture = ExtResource("13_44e5h")
+ItemToGive = 1
+
+[node name="THItemBox2" parent="Pickups/Item" groups=["th_item_pickup"] instance=ExtResource("7_o16g2")]
+z_index = -1
+position = Vector2(2416, -1552)
+pickupTexture = ExtResource("13_44e5h")
+ItemToGive = 1
+
+[node name="Tutorial Text" type="Node2D" parent="."]
+
+[node name="Text1" type="Node2D" parent="Tutorial Text"]
+position = Vector2(2475, -1450)
+
+[node name="Label" type="Label" parent="Tutorial Text/Text1"]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Thermite does big
+armor damage, but
+moderate health 
+damage. It does stun
+enemies for longer 
+than a grenade."
+
+[node name="Text2" type="Node2D" parent="Tutorial Text"]
+position = Vector2(-30, 130)
+
+[node name="Label" type="Label" parent="Tutorial Text/Text2"]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Armored enemies take less
+damage, but can have their
+armor destroyed."
+
+[node name="Text3" type="Node2D" parent="Tutorial Text"]
+position = Vector2(200, -65)
+
+[node name="Label" type="Label" parent="Tutorial Text/Text3"]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Hooks deal 
+big armor
+damage, and 
+are infinite
+
+Press E to 
+switch betw-
+-een items."
+
+[node name="InGameMenus" parent="." instance=ExtResource("21_oqbcq")]
+
+[connection signal="Death" from="Player" to="." method="OnPlayerDeath"]
+[connection signal="Death" from="Enemies/BasicEnemy1" to="ElevatorArea" method="OnEnemyDeath"]
+[connection signal="Death" from="Enemies/BasicEnemy2" to="ElevatorArea" method="OnEnemyDeath"]
+[connection signal="Death" from="Enemies/BasicEnemy3" to="ElevatorArea" method="OnEnemyDeath"]
+[connection signal="Death" from="Enemies/BasicEnemy4" to="ElevatorArea" method="OnEnemyDeath"]
+[connection signal="Death" from="Enemies/BasicEnemy5" to="ElevatorArea" method="OnEnemyDeath"]
+[connection signal="Death" from="Enemies/BasicEnemy6" to="ElevatorArea" method="OnEnemyDeath"]
+[connection signal="Death" from="Enemies/BasicEnemy7" to="ElevatorArea" method="OnEnemyDeath"]
+[connection signal="Death" from="Enemies/BasicEnemy8" to="ElevatorArea" method="OnEnemyDeath"]
+[connection signal="Death" from="Enemies/BasicEnemy9" to="ElevatorArea" method="OnEnemyDeath"]
+[connection signal="Death" from="Enemies/BasicEnemy10" to="ElevatorArea" method="OnEnemyDeath"]
+[connection signal="Death" from="Enemies/ArmoredEnemy1" to="ElevatorArea" method="OnEnemyDeath"]
+[connection signal="Death" from="Enemies/ArmoredEnemy2" to="ElevatorArea" method="OnEnemyDeath"]
+[connection signal="Death" from="Enemies/ArmoredEnemy3" to="ElevatorArea" method="OnEnemyDeath"]
+[connection signal="Death" from="Enemies/ArmoredEnemy4" to="ElevatorArea" method="OnEnemyDeath"]
+[connection signal="Death" from="Enemies/ArmoredEnemy5" to="ElevatorArea" method="OnEnemyDeath"]

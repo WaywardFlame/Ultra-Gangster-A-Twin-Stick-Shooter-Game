@@ -1,0 +1,178 @@
+[gd_scene load_steps=28 format=3 uid="uid://bn6r6r16hw1i3"]
+
+[ext_resource type="Script" path="res://Throwable Items/HandGrenade.cs" id="1_lj6ib"]
+[ext_resource type="Texture2D" uid="uid://37fjeymhi8gm" path="res://Art/Hand Grenade Pixel.png" id="1_sngmj"]
+[ext_resource type="PackedScene" uid="uid://dtgcrin3qv0xr" path="res://Sounds/Audio Scene/polyphonic_audio_player.tscn" id="2_n2h27"]
+[ext_resource type="Script" path="res://Sounds/Audio Scene/AudioLibrary.cs" id="3_6ofkh"]
+[ext_resource type="Texture2D" uid="uid://bi2e8xc3kh87e" path="res://Art/Hand Grenade Explosion Pixel.png" id="3_tagj6"]
+[ext_resource type="Script" path="res://Throwable Items/ExplosionArea.cs" id="3_y5gke"]
+[ext_resource type="Script" path="res://Sounds/Audio Scene/SoundEffect.cs" id="4_2k5d7"]
+[ext_resource type="AudioStream" uid="uid://p6vtoxij0fd" path="res://Sounds/Sound Effects/Explosions/hand grenade explosion.wav" id="5_3vof5"]
+
+[sub_resource type="Resource" id="Resource_4dbgl"]
+script = ExtResource("4_2k5d7")
+tag = "explosion"
+stream = ExtResource("5_3vof5")
+
+[sub_resource type="Resource" id="Resource_j5ok6"]
+script = ExtResource("3_6ofkh")
+soundEffects = Array[Object]([SubResource("Resource_4dbgl")])
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ag5w5"]
+radius = 3.0
+height = 10.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sioj2"]
+atlas = ExtResource("3_tagj6")
+region = Rect2(128, 384, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_njwct"]
+atlas = ExtResource("3_tagj6")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c8snd"]
+atlas = ExtResource("3_tagj6")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lwgtp"]
+atlas = ExtResource("3_tagj6")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f4ix3"]
+atlas = ExtResource("3_tagj6")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kmtx3"]
+atlas = ExtResource("3_tagj6")
+region = Rect2(0, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fvs1y"]
+atlas = ExtResource("3_tagj6")
+region = Rect2(128, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i81od"]
+atlas = ExtResource("3_tagj6")
+region = Rect2(256, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k5lxy"]
+atlas = ExtResource("3_tagj6")
+region = Rect2(384, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_njnxr"]
+atlas = ExtResource("3_tagj6")
+region = Rect2(0, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ssuwa"]
+atlas = ExtResource("3_tagj6")
+region = Rect2(128, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iu1vp"]
+atlas = ExtResource("3_tagj6")
+region = Rect2(256, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1jv0m"]
+atlas = ExtResource("3_tagj6")
+region = Rect2(384, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4u2d0"]
+atlas = ExtResource("3_tagj6")
+region = Rect2(0, 384, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dkv0c"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sioj2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_njwct")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c8snd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lwgtp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f4ix3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kmtx3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fvs1y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i81od")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k5lxy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_njnxr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ssuwa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iu1vp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1jv0m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4u2d0")
+}],
+"loop": false,
+"name": &"hand_grenade_explosion",
+"speed": 14.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lqpgg"]
+radius = 65.0077
+
+[node name="HandGrenade" type="Area2D"]
+script = ExtResource("1_lj6ib")
+
+[node name="PolyphonicAudioPlayer" parent="." instance=ExtResource("2_n2h27")]
+volume_db = -2.0
+audioLibrary = SubResource("Resource_j5ok6")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_sngmj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 1)
+shape = SubResource("CapsuleShape2D_ag5w5")
+
+[node name="SpeedDecreaseTimer" type="Timer" parent="."]
+wait_time = 0.03
+autostart = true
+
+[node name="TriggerWaitTime" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+
+[node name="GrenadePath" type="RayCast2D" parent="."]
+target_position = Vector2(20, 0)
+
+[node name="ExplosionArea" type="Area2D" parent="." groups=["player_hand_grenade"]]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("3_y5gke")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="ExplosionArea"]
+sprite_frames = SubResource("SpriteFrames_dkv0c")
+animation = &"hand_grenade_explosion"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExplosionArea"]
+shape = SubResource("CircleShape2D_lqpgg")
+
+[node name="ExplosionTimer" type="Timer" parent="ExplosionArea"]
+one_shot = true
+
+[connection signal="HandGrenadeExplosion" from="." to="ExplosionArea" method="OnHandGrenadeExplosion"]
+[connection signal="timeout" from="SpeedDecreaseTimer" to="." method="OnSpeedDecreaseTimerTimeout"]
+[connection signal="timeout" from="TriggerWaitTime" to="." method="OnTriggerWaitTimeTimeout"]
+[connection signal="ExplosionFinish" from="ExplosionArea" to="." method="OnExplosionFinish"]
+[connection signal="timeout" from="ExplosionArea/ExplosionTimer" to="ExplosionArea" method="OnExplosionTimerTimeout"]

@@ -1,0 +1,52 @@
+[gd_scene load_steps=6 format=3 uid="uid://dvr0ycijopfx"]
+
+[ext_resource type="PackedScene" uid="uid://k6e8ag2nvyfq" path="res://User Interface/health_panel.tscn" id="1_8exfi"]
+[ext_resource type="Script" path="res://User Interface/HUD.cs" id="1_joeyk"]
+[ext_resource type="PackedScene" uid="uid://betb42sjljlfb" path="res://User Interface/armor_panel.tscn" id="2_44lqt"]
+[ext_resource type="PackedScene" uid="uid://2b4f84i78w5w" path="res://User Interface/ammo_panel.tscn" id="3_d2mqa"]
+[ext_resource type="PackedScene" uid="uid://cx2bjucr751ri" path="res://User Interface/item_panel.tscn" id="4_ywsge"]
+
+[node name="HUD" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_joeyk")
+
+[node name="HealthPanel" parent="." instance=ExtResource("1_8exfi")]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 615.0
+offset_right = 105.0
+offset_bottom = 715.0
+
+[node name="ArmorPanel" parent="." instance=ExtResource("2_44lqt")]
+layout_mode = 0
+offset_left = 105.0
+offset_top = 615.0
+offset_right = 205.0
+offset_bottom = 715.0
+
+[node name="AmmoPanel" parent="." instance=ExtResource("3_d2mqa")]
+layout_mode = 0
+offset_left = 205.0
+offset_top = 615.0
+offset_right = 305.0
+offset_bottom = 715.0
+
+[node name="ItemPanel" parent="." instance=ExtResource("4_ywsge")]
+layout_mode = 0
+offset_left = 305.0
+offset_top = 615.0
+offset_right = 405.0
+offset_bottom = 715.0
+
+[node name="ReloadLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 405.0
+offset_top = 645.0
+offset_right = 705.0
+offset_bottom = 715.0
+theme_override_font_sizes/font_size = 50

@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://dqbit7y7am75y"]
+
+[ext_resource type="Script" path="res://Player/Pickups/PickupBox.cs" id="1_wlo18"]
+[ext_resource type="Texture2D" uid="uid://mp5u2qf6jmbj" path="res://Art/Default Pickup.png" id="2_ss6ij"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bkpgn"]
+size = Vector2(16, 8)
+
+[node name="PickupBox" type="Area2D"]
+collision_layer = 128
+collision_mask = 128
+script = ExtResource("1_wlo18")
+pickupTexture = ExtResource("2_ss6ij")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_ss6ij")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_bkpgn")

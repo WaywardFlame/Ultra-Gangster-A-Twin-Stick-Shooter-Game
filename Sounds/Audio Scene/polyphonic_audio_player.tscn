@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://dtgcrin3qv0xr"]
+
+[ext_resource type="Script" path="res://Sounds/Audio Scene/PolyphonicAudioPlayer.cs" id="1_d8tmd"]
+
+[sub_resource type="AudioStreamPolyphonic" id="AudioStreamPolyphonic_cvdsu"]
+
+[node name="PolyphonicAudioPlayer" type="AudioStreamPlayer2D"]
+stream = SubResource("AudioStreamPolyphonic_cvdsu")
+script = ExtResource("1_d8tmd")

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://1dphlms3maop"
+path="res://.godot/imported/thermite explosion.wav-9e52f5443c14889aa490e75357368482.sample"
+
+[deps]
+
+source_file="res://Sounds/Sound Effects/Explosions/thermite explosion.wav"
+dest_files=["res://.godot/imported/thermite explosion.wav-9e52f5443c14889aa490e75357368482.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=0

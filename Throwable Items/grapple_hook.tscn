@@ -1,0 +1,46 @@
+[gd_scene load_steps=6 format=3 uid="uid://c3hc8ymt07oo3"]
+
+[ext_resource type="Script" path="res://Throwable Items/GrappleHook.cs" id="1_5ypb1"]
+[ext_resource type="Texture2D" uid="uid://bs3u4seihs2wv" path="res://Art/GrappleHook Pixel.png" id="2_bb053"]
+[ext_resource type="Script" path="res://Throwable Items/GrabArea.cs" id="3_njy5o"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u8xij"]
+size = Vector2(16, 13)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xr1sk"]
+radius = 11.0
+height = 58.0
+
+[node name="GrappleHook" type="Area2D"]
+script = ExtResource("1_5ypb1")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_bb053")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -1.5)
+shape = SubResource("RectangleShape2D_u8xij")
+
+[node name="SpeedDecreaseTimer" type="Timer" parent="."]
+wait_time = 0.03
+autostart = true
+
+[node name="GrapplePath" type="RayCast2D" parent="."]
+target_position = Vector2(25, 0)
+
+[node name="GrabArea" type="Area2D" parent="." groups=["player_grapple_hook"]]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("3_njy5o")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GrabArea"]
+rotation = -1.5708
+shape = SubResource("CapsuleShape2D_xr1sk")
+
+[node name="TimeToGrab" type="Timer" parent="GrabArea"]
+wait_time = 0.5
+
+[connection signal="GrabEnemy" from="." to="GrabArea" method="OnGrabEnemy"]
+[connection signal="timeout" from="SpeedDecreaseTimer" to="." method="OnSpeedDecreaseTimerTimeout"]
+[connection signal="GrabFinish" from="GrabArea" to="." method="OnGrabFinish"]
+[connection signal="timeout" from="GrabArea/TimeToGrab" to="GrabArea" method="OnTimeToGrabTimeout"]
